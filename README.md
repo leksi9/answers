@@ -1,0 +1,42 @@
+# Ответы и исходники (приватный репозиторий)
+
+Ответы к материалам сайта [leksi9.github.io/studying](https://leksi9.github.io/studying/).
+Имена файлов совпадают с адресами на сайте.
+
+## Карточки
+
+| Тема | Класс | Ответы |
+|---|---|---|
+| Подобие треугольников | 8 | [podobie.pdf](otvety/kartochki/podobie.pdf) |
+| Теоремы синусов и косинусов | 9 | [sin-cos.pdf](otvety/kartochki/sin-cos.pdf) |
+| Площади и теорема Фалеса | 10 | [ploshchadi-fales.pdf](otvety/kartochki/ploshchadi-fales.pdf) |
+| Тригонометрия для геометрии | 10 | [trigonometriya.pdf](otvety/kartochki/trigonometriya.pdf) |
+| Одна функция → остальные | 10 | [trig-trenirovka.pdf](otvety/kartochki/trig-trenirovka.pdf) |
+
+## Конспекты
+
+| Тема | Класс | Ответы |
+|---|---|---|
+| Площади фигур и теорема Пифагора | 8 | [konspekt-ploshchadi-pifagor.pdf](otvety/konspekty/konspekt-ploshchadi-pifagor.pdf) |
+
+## Домашние задания
+
+| ДЗ | Класс | Ответы |
+|---|---|---|
+| Свойства фигур и площади | 8 | [dz-svoystva-figur.pdf](otvety/dz/dz-svoystva-figur.pdf) |
+| Площади фигур и теорема Пифагора | 8 | [dz-ploshchadi-pifagor.pdf](otvety/dz/dz-ploshchadi-pifagor.pdf) |
+| Тригонометрия: синус, косинус, тангенс | 10 | [dz-trigonometriya.pdf](otvety/dz/dz-trigonometriya.pdf) |
+
+## Генератор (`generator/`)
+
+Скрипты, которыми сделаны карточки, ДЗ и сайт. Нужны Python 3, Pillow, Playwright (Chromium),
+poppler (`pdftoppm`, `pdfinfo`) и шрифты Inter и Latin Modern Roman.
+
+- `make_cards.py` — общая библиотека карточек (чертежи, шаблон 1920×1080) + набор «Площади и Фалес»
+- `make_trig.py`, `make_trig2.py` — тригонометрия
+- `make_sets.py` — подобие и теоремы синусов/косинусов (`python make_sets.py sim|law`)
+- `make_hw.py`, `make_hw8.py`, `make_hw8b.py` — домашние задания A4 с ответами
+- `make_areas8.py` — конспект «Площади и Пифагор», `make_fales_ans.py` — ответы к «Площади и Фалес»
+- `build_site.py` — сборка сайта в папку `site/` для репозитория `studying`
+
+Скрипты пишут результат в свою же папку и ждут там же исходные PNG/PDF.
