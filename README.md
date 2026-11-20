@@ -18,6 +18,7 @@
 | Тема | Класс | Ответы |
 |---|---|---|
 | Площади фигур и теорема Пифагора | 8 | [konspekt-ploshchadi-pifagor.pdf](otvety/konspekty/konspekt-ploshchadi-pifagor.pdf) |
+| Неравенства | 8–11 | [konspekt-neravenstva.pdf](otvety/konspekty/konspekt-neravenstva.pdf) |
 
 ## Домашние задания
 
@@ -37,6 +38,7 @@ poppler (`pdftoppm`, `pdfinfo`) и шрифты Inter и Latin Modern Roman.
 - `make_sets.py` — подобие и теоремы синусов/косинусов (`python make_sets.py sim|law`)
 - `make_hw.py`, `make_hw8.py`, `make_hw8b.py` — домашние задания A4 с ответами
 - `make_areas8.py` — конспект «Площади и Пифагор», `make_fales_ans.py` — ответы к «Площади и Фалес»
+- `make_neravenstva.py` — конспект «Неравенства» и ответы к нему (`--pdf`), `check_neravenstva.py` — численная проверка всех ответов
 - `build_site.py` — сборка сайта в папку `site/` для репозитория `studying`
 
 Скрипты пишут результат в свою же папку и ждут там же исходные PNG/PDF.
