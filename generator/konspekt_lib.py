@@ -24,9 +24,12 @@ def M(s):
         if s.startswith(r'\frac', i):
             a, i = _group(s, i+5); b, i = _group(s, i)
             out.append(f'<span class="fr"><span>{M(a)}</span><span>{M(b)}</span></span>')
+        elif s.startswith(r'\vec', i):
+            a_, i = _group(s, i+4)
+            out.append(f'<span class="vec">{M(a_)}</span>')
         elif s.startswith(r'\root', i):
             n_, i = _group(s, i+5); a, i = _group(s, i)
-            out.append(f'<span class="rt"><sup>{n_}</sup>√<span>{M(a)}</span></span>')
+            out.append(f'<span class="nrt"><sup>{n_}</sup>√<span>{M(a)}</span></span>')
         elif s.startswith(r'\sqrt', i):
             a, i = _group(s, i+5)
             out.append(f'<span class="sq">√<span>{M(a)}</span></span>')
@@ -271,7 +274,7 @@ svg .cp{font-size:9px;text-anchor:middle;fill:#6b7390}
 '''
 
 # n-th root support
-CSS += '.rt{white-space:nowrap}.rt sup{font-size:.62em;margin-right:-.32em;vertical-align:.75em}.rt>span{border-top:1px solid currentColor;padding:0 .1em;margin-left:.04em}'
+CSS += '.nrt{white-space:nowrap}.nrt sup{font-size:.62em;margin-right:-.32em;vertical-align:.75em}.nrt>span{border-top:1px solid currentColor;padding:0 .1em;margin-left:.04em}'
 
 def render(body, title, foot_text, out_pdf, extra_css='', footer=True):
     import pathlib
@@ -291,3 +294,7 @@ def render(body, title, foot_text, out_pdf, extra_css='', footer=True):
                display_header_footer=footer, header_template='<div></div>', footer_template=foot if footer else '<div></div>',
                margin={'top': '13mm', 'bottom': '14mm', 'left': '14mm', 'right': '14mm'})
         b.close()
+
+CSS += ('.vec{display:inline-block;position:relative;padding-top:.22em;line-height:1}'
+        '.vec::before{content:"";position:absolute;left:.08em;right:.12em;top:.05em;border-top:1px solid currentColor}'
+        '.vec::after{content:"";position:absolute;right:0;top:-.11em;border-left:.34em solid currentColor;border-top:.17em solid transparent;border-bottom:.17em solid transparent}')
