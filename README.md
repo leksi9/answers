@@ -21,6 +21,7 @@
 | Неравенства | 8–11 | [konspekt-neravenstva.pdf](otvety/konspekty/konspekt-neravenstva.pdf) |
 | Корни | 8–11 | [konspekt-korni.pdf](otvety/konspekty/konspekt-korni.pdf) |
 | Векторы (ЕГЭ №2) | 9–11 | [konspekt-vektory.pdf](otvety/konspekty/konspekt-vektory.pdf) |
+| Параллельность прямых | 7, 10 | [konspekt-parallelnost.pdf](otvety/konspekty/konspekt-parallelnost.pdf) |
 
 ## Домашние задания
 
@@ -29,6 +30,7 @@
 | Свойства фигур и площади | 8 | [dz-svoystva-figur.pdf](otvety/dz/dz-svoystva-figur.pdf) |
 | Площади фигур и теорема Пифагора | 8 | [dz-ploshchadi-pifagor.pdf](otvety/dz/dz-ploshchadi-pifagor.pdf) |
 | Тригонометрия: синус, косинус, тангенс | 10 | [dz-trigonometriya.pdf](otvety/dz/dz-trigonometriya.pdf) |
+| Параллельность прямых | 7, 10 | [dz-parallelnost.pdf](otvety/dz/dz-parallelnost.pdf) |
 
 ## Генератор (`generator/`)
 
@@ -43,6 +45,7 @@ poppler (`pdftoppm`, `pdfinfo`) и шрифты Inter и Latin Modern Roman.
 - `make_neravenstva.py` — конспект «Неравенства» и ответы к нему (`--pdf`), `check_neravenstva.py` — численная проверка всех ответов
 - `make_korni.py` — конспект «Корни» и ответы (нужен `konspekt_lib.py` — общая вёрстка конспектов), `check_korni.py` — проверка ответов
 - `make_vektory.py` — конспект «Векторы» и ответы, `check_vektory.py` — проверка ответов
+- `make_parallelnost.py` — конспект «Параллельность прямых» и ответы, `make_hw_parallelnost.py` — ДЗ и ответы (чертежи в `par_figs.py`), `check_parallelnost.py` — проверка углов
 - `build_site.py` — сборка сайта в папку `site/` для репозитория `studying`
 
 Скрипты пишут результат в свою же папку и ждут там же исходные PNG/PDF.
