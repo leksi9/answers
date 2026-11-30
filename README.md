@@ -23,6 +23,7 @@
 | Векторы (ЕГЭ №2) | 9–11 | [konspekt-vektory.pdf](otvety/konspekty/konspekt-vektory.pdf) |
 | Параллельность прямых | 7, 10 | [konspekt-parallelnost.pdf](otvety/konspekty/konspekt-parallelnost.pdf) |
 | Подобие | 8, 10–11 | [konspekt-podobie.pdf](otvety/konspekty/konspekt-podobie.pdf) |
+| Теоремы синусов и косинусов | 9, 10–11 | [konspekt-sinusy-kosinusy.pdf](otvety/konspekty/konspekt-sinusy-kosinusy.pdf) |
 
 ## Домашние задания
 
@@ -33,6 +34,7 @@
 | Тригонометрия: синус, косинус, тангенс | 10 | [dz-trigonometriya.pdf](otvety/dz/dz-trigonometriya.pdf) |
 | Параллельность прямых | 7, 10 | [dz-parallelnost.pdf](otvety/dz/dz-parallelnost.pdf) |
 | Подобие | 8, 10–11 | [dz-podobie.pdf](otvety/dz/dz-podobie.pdf) |
+| Теоремы синусов и косинусов | 9, 10–11 | [dz-sinusy-kosinusy.pdf](otvety/dz/dz-sinusy-kosinusy.pdf) |
 
 ## Генератор (`generator/`)
 
@@ -49,6 +51,7 @@ poppler (`pdftoppm`, `pdfinfo`) и шрифты Inter и Latin Modern Roman.
 - `make_vektory.py` — конспект «Векторы» и ответы, `check_vektory.py` — проверка ответов
 - `make_parallelnost.py` — конспект «Параллельность прямых» и ответы, `make_hw_parallelnost.py` — ДЗ и ответы (чертежи в `par_figs.py`), `check_parallelnost.py` — проверка углов
 - `make_podobie.py` — конспект «Подобие» и ответы, `make_hw_podobie.py` — ДЗ и ответы (чертежи в `sim_figs.py`), `check_podobie.py` — проверка ответов
+- `make_sin_cos.py` — конспект «Теоремы синусов и косинусов» и ответы, `make_hw_sin_cos.py` — ДЗ и ответы (чертежи в `sc_figs.py`), `check_sin_cos.py` — проверка ответов
 - `build_site.py` — сборка сайта в папку `site/` для репозитория `studying`
 
 Скрипты пишут результат в свою же папку и ждут там же исходные PNG/PDF.

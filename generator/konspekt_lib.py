@@ -50,7 +50,7 @@ def M(s):
             j = i
             while j < len(s) and s[j].isalpha() and s[j].isascii(): j += 1
             w = s[i:j]
-            if w in ('log', 'lg', 'ln', 'Ox', 'Oy'):
+            if w in ('log', 'lg', 'ln', 'Ox', 'Oy', 'sin', 'cos', 'tg', 'ctg'):
                 out.append(f'<span class="fn">{w}</span>')
             else:
                 out.extend(f'<i class="v">{ch}</i>' for ch in w)
