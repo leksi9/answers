@@ -1,0 +1,54 @@
+name: Telegram — варианты ОГЭ
+
+# Суббота ~10:00 МСК — новый вариант, пятница ~10:00 МСК — ответы к нему.
+# Запуск ставим на 9:50: GitHub часто стартует расписание на несколько минут позже.
+on:
+  schedule:
+    - cron: "50 6 * * 6"   # сб 9:50 МСК — вариант
+    - cron: "50 6 * * 5"   # пт 9:50 МСК — ответы
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Что опубликовать"
+        type: choice
+        options: [variant, answers]
+        default: variant
+
+concurrency:
+  group: variants
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: leksi9/studying
+          path: studying
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pypdfium2 pillow
+      - name: Публикация
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MODE="${{ inputs.mode }}";
+          elif [ "${{ github.event.schedule }}" = "50 6 * * 6" ]; then MODE=variant;
+          else MODE=answers; fi
+          python tg/variants.py "$MODE"
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
+      - name: Сохранить состояние
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tg/variants-state.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Варианты ОГЭ: опубликовано в Telegram"
+          git pull --rebase -q origin main && git push origin HEAD:main
