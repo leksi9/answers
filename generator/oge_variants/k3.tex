@@ -1,0 +1,54 @@
+\keyhead{3}
+
+\section*{\large Часть 1}
+\input{k3_table}
+
+\subsection*{\normalsize Краткие пояснения к заданиям 1–5}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=6mm,itemsep=2pt]
+\item Апрель — май: день $105\to100$, ночь $55\to50$ (оба уменьшились) — 3. Ноябрь — декабрь: $120\to135$, $55\to65$ — 2. Январь — февраль: $130\to120$, $60\to65$ — 1. Июль — август: $85\to95$, $60\to60$ — 4.
+\item В мае: день 100 кВт$\cdot$ч, ночь 50 кВт$\cdot$ч; $100\cdot7+50\cdot3{,}5=875$ руб.
+\item $(100+50)\cdot6{,}2=930$ руб.
+\item $\frac{7-3{,}5}{7}\cdot100\%=50\%$.
+\item Экономия в месяц $930-875=55$ руб.; $2200:55=40$ месяцев.
+\end{enumerate}
+
+\section*{\large Часть 2}
+
+\textbf{20.} Пусть $t=x-3$: $t^2-\sqrt5\,t<0 \;\Leftrightarrow\; t(t-\sqrt5)<0 \;\Leftrightarrow\; 0<t<\sqrt5$. Значит, $3<x<3+\sqrt5$.\\
+\textbf{Ответ:} $(3;\,3+\sqrt5)$.
+
+\medskip
+\textbf{21.} Пусть взяли $x$ кг 30-процентного и $y$ кг 60-процентного раствора. Тогда
+\[0{,}3x+0{,}6y=0{,}36(x+y+10),\qquad 0{,}3x+0{,}6y+5=0{,}41(x+y+10).\]
+Вычитая первое уравнение из второго, получаем $5=0{,}05(x+y+10)$, откуда $x+y=90$. Подставим в первое: $0{,}3x+0{,}6(90-x)=36$, $54-0{,}3x=36$, $x=60$.\quad\textbf{Ответ:} 60.
+
+\medskip
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+\textbf{22.} При $x\geqslant0$: $y=x^2-4x$ — парабола с вершиной $(2;\,-4)$.\\
+При $x<0$: $y=x^2+2x$ — парабола с вершиной $(-1;\,-1)$.
+
+Прямая $y=m$ имеет с графиком ровно три общие точки при $m=-1$ (вершина левой части и две точки правой) и при $m=0$ (точки $x=-2$, $x=0$, $x=4$). При $-1<m<0$ точек четыре, при остальных $m$ — не больше двух.\\[1mm]
+\textbf{Ответ:} $m=-1$; $m=0$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.45cm,y=0.42cm]
+\draw[gray!40,very thin] (-4,-5) grid (6,4);
+\draw[->] (-4.2,0)--(6.4,0) node[right]{\small $x$};
+\draw[->] (0,-5.2)--(0,4.5) node[above]{\small $y$};
+\draw[very thick,domain=0:5.1,samples=40] plot (\x,{\x*\x-4*\x});
+\draw[very thick,domain=-3.2:0,samples=40] plot (\x,{\x*\x+2*\x});
+\draw[dashed] (-4,-1)--(6,-1);
+\node[font=\scriptsize,right] at (6,-1){$-1$};
+\node[font=\scriptsize,below left] at (0,0){0};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\textbf{23.} Так как $\angle B=30^\circ$, $\angle C=135^\circ$ и $BC\parallel AD$, то $\angle A=150^\circ$, $\angle D=45^\circ$. Высота трапеции $h=CD\sin45^\circ=\frac{29\sqrt2}{2}$. С другой стороны, $h=AB\sin\angle A=AB\sin150^\circ=\frac{AB}{2}$. Значит, $AB=29\sqrt2$.\quad\textbf{Ответ:} $29\sqrt2$.
+
+\medskip
+\textbf{24.} Треугольники $ABE$ и $CDF$ прямоугольные, $AB=CD$ (противоположные стороны параллелограмма), $\angle BAE=\angle DCF$ (накрест лежащие при $AB\parallel CD$ и секущей $AC$). Значит, они равны по гипотенузе и острому углу, и $BE=DF$. Кроме того, $BE\parallel DF$, так как обе прямые перпендикулярны $AC$. Четырёхугольник, у которого две противоположные стороны равны и параллельны, — параллелограмм, поэтому $BFDE$ — параллелограмм.
+
+\medskip
+\textbf{25.} Треугольник $AOB$ равнобедренный, $\angle AOB=2\angle C$, поэтому $\angle OAB=90^\circ-\angle C$. Так как $BD\perp AO$, то $\angle ABD=90^\circ-\angle OAB=\angle C$. Треугольники $ABD$ и $ACB$ подобны (угол $A$ общий, $\angle ABD=\angle ACB$), откуда $\frac{AD}{AB}=\frac{AB}{AC}$, $AD=\frac{40^2}{64}=25$. Тогда $CD=64-25=39$.\quad\textbf{Ответ:} 39.
+

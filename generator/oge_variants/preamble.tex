@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=18mm,right=16mm,top=22mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec}\usepackage{unicode-math}
+\setmainfont{Liberation Serif}
+\setmathfont{Latin Modern Math}
+\setmathfont[range={up/{latin,Latin,num}}]{Liberation Serif}
+\setmathfont[range={it/{latin,Latin}}]{Liberation Serif Italic}
+\usepackage{polyglossia}\setmainlanguage{russian}\newfontfamily\cyrillicfont{Liberation Serif}
+\usepackage{tikz}\usetikzlibrary{calc,angles,quotes,patterns}
+\usepackage{array,tabularx,multirow,enumitem,fancyhdr,xcolor,amsmath}
+\usepackage{icomma}
+\usepackage[hidelinks]{hyperref}
+\definecolor{tg}{HTML}{D9622B}
+\setlength{\parindent}{0pt}
+\thickmuskip=5mu plus 1mu \medmuskip=4mu plus 1mu
+% ---- ссылка на канал: сверху и снизу каждой страницы ----
+\newcommand{\tglink}{\textcolor{tg}{\bfseries Канал в Telegram: \href{https://t.me/oge_ege_konspekty}{t.me/oge\_ege\_konspekty}}}
+\newcommand{\varlabel}{}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[C]{\tglink}
+\fancyfoot[C]{\tglink}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\varlabel}
+\setlist{nosep}
+% ---- задание: номер в рамке слева ----
+\newcommand{\nbox}[1]{\fbox{\makebox[7mm]{\textbf{#1}}}}
+\newenvironment{task}[1]{\par\medskip\noindent\begin{minipage}[t]{12mm}\vspace{0pt}\nbox{#1}\end{minipage}\begin{minipage}[t]{\dimexpr\linewidth-12mm}\vspace{0pt}}{\end{minipage}\par\bigskip}
+\newcommand{\otvet}{\par\medskip Ответ: \underline{\hspace{55mm}}.}
+\newcommand{\otvetbox}{\par\medskip Ответ: \fbox{\rule{0pt}{4mm}\hspace{5mm}}}
+\newcommand{\otvetabv}{\par\smallskip Ответ:~\begin{tabular}{|c|c|c|}\hline А & Б & В\\\hline\rule{0pt}{5mm}\hspace{4mm}&\hspace{4mm}&\hspace{4mm}\\\hline\end{tabular}}
+\newcommand{\otvetabvg}{\par\smallskip Ответ:~\begin{tabular}{|c|c|c|c|}\hline А & Б & В & Г\\\hline\rule{0pt}{5mm}\hspace{4mm}&\hspace{4mm}&\hspace{4mm}&\hspace{4mm}\\\hline\end{tabular}}
+\newcommand{\infobox}[1]{\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\itshape\bfseries #1}}\par\medskip}
+\newcommand{\readbox}{\begin{center}\fbox{\parbox{0.9\linewidth}{\centering\bfseries\itshape Прочитайте внимательно текст и выполните задания 1–5.}}\end{center}}
+\newcommand{\partone}{\begin{center}{\large\bfseries ЧАСТЬ 1}\end{center}\infobox{Ответами к заданиям 1–19 являются число или последовательность цифр. Если ответом является последовательность цифр, запишите её без пробелов, запятых и других дополнительных символов.}}
+\newcommand{\parttwo}{\newpage\begin{center}{\large\bfseries ЧАСТЬ 2}\end{center}\infobox{При выполнении заданий 20–25 запишите сначала номер задания, а затем его полное обоснованное решение и ответ. Пишите чётко и разборчиво.}}
+% ---- клетчатая система координат с графиком ----
+\newcommand{\graphbox}[2]{%
+\begin{tikzpicture}[scale=0.3]
+\draw[gray!60,very thin] (-4,-4) grid (4,4);
+\draw[->,thick] (-4.3,0)--(4.5,0) node[right]{\small $x$};
+\draw[->,thick] (0,-4.3)--(0,4.5) node[above]{\small $y$};
+\node[below left,font=\scriptsize] at (0,0) {0};
+\node[below,font=\scriptsize] at (1,0) {1};\node[left,font=\scriptsize] at (0,1) {1};
+\begin{scope}\clip (-4,-4) rectangle (4,4);#2\end{scope}
+\node at (-5.2,4) {#1)};
+\end{tikzpicture}}
+% ---- числовая прямая (координаты 0..6.2) ----
+\newcommand{\numline}[1]{\begin{tikzpicture}[scale=0.55,baseline=-1mm]\draw[->,thick] (0,0)--(6.6,0) node[below]{\small $x$};#1\end{tikzpicture}}
+\newcommand{\hatch}[2]{\fill[pattern=north east lines] (#1,0) rectangle (#2,0.28);\draw (#1,0.28)--(#2,0.28);}
+\newcommand{\cpt}[2]{\fill (#1,0) circle (2.6pt);\node[below] at (#1,0) {\small #2};}
+\newcommand{\opt}[2]{\draw[fill=white] (#1,0) circle (2.6pt);\node[below] at (#1,0) {\small #2};}
+% ---- текст задания слева, рисунок справа ----
+\newcommand{\withfig}[3][0.3]{\begin{minipage}[t]{\dimexpr0.97\linewidth-#1\linewidth}\vspace{0pt}#2\end{minipage}\hfill\begin{minipage}[t]{#1\linewidth}\vspace{0pt}\centering #3\end{minipage}}
+% ---- шапка варианта ----
+\newcommand{\varhead}[1]{\renewcommand{\varlabel}{ОГЭ. Вариант № #1}\begin{center}{\Large\bfseries ВАРИАНТ № #1}\end{center}}
+\newcommand{\keyhead}[1]{\renewcommand{\varlabel}{Ответы к варианту № #1}\begin{center}{\Large\bfseries ОТВЕТЫ И РЕШЕНИЯ}\\[1mm]{\large Вариант № #1}\end{center}}

@@ -1,0 +1,233 @@
+
+\varhead{1}
+\partone
+\readbox
+
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\setlength{\parindent}{1.5em}\indent
+Маша с мамой живут в деревне Сосновка. В субботу они собираются поехать на машине на железнодорожную станцию Заречная, чтобы встретить бабушку. Из Сосновки на станцию можно проехать по шоссе через деревню Липки до села Горки, где нужно повернуть налево на другое шоссе, ведущее к станции. Можно доехать по шоссе только до Липок и там свернуть на прямую грунтовую дорогу, которая идёт мимо пруда прямо к станции. Есть и третий маршрут: по лесной грунтовой дороге доехать до деревни Ясенево и там повернуть направо на шоссе, ведущее к станции.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{2mm}\centering
+\begin{tikzpicture}[x=0.13cm,y=0.13cm,
+  hw/.style={line width=3.2pt,black},hwin/.style={line width=1.8pt,white},
+  dirt/.style={line width=1.1pt,dash pattern=on 5pt off 3pt},
+  pt/.style={circle,draw,fill=white,inner sep=1.2pt,minimum size=11pt,font=\small\bfseries}]
+  \coordinate (P3) at (0,0); \coordinate (P5) at (9,0); \coordinate (P4) at (33,0);
+  \coordinate (P1) at (33,32); \coordinate (P2) at (0,32);
+  \draw[hw] (P3)--(P4)--(P1)--(P2); \draw[hwin] (P3)--(P4)--(P1)--(P2);
+  \draw[dirt] (P3)--(P2); \draw[dirt] (P5)--(P1);
+  % pond
+  \fill[gray!35] (22,11) ellipse (3.2 and 1.8);
+  % trees along the forest road
+  \foreach \yy in {8,15,22}{\fill[gray!70] (-3.2,\yy) circle (1.3); \draw (-3.2,\yy-1.3)--(-3.2,\yy-2.4);}
+  \foreach \p/\n in {P1/1,P2/2,P3/3,P4/4,P5/5}{\node[pt] at (\p) {\n};}
+\end{tikzpicture}\\[2mm]
+\small
+\begin{tikzpicture}[baseline=-0.6ex]\draw[line width=3.2pt](0,0)--(0.7,0);\draw[line width=1.8pt,white](0,0)--(0.7,0);\end{tikzpicture}~Шоссе\quad
+\begin{tikzpicture}[baseline=-0.6ex]\draw[line width=1.1pt,dash pattern=on 5pt off 3pt](0,0)--(0.7,0);\end{tikzpicture}~Грунтовая дорога
+\end{minipage}
+
+\smallskip
+Шоссейные дороги при пересечении образуют прямые углы. По шоссе Маша с мамой едут со скоростью 60~км/ч, а по грунтовым дорогам — 48~км/ч. Расстояние по шоссе от Сосновки до Липок равно 9~км, от Липок до Горок — 24~км, от Горок до Заречной — 32~км, от Ясенево до Заречной — 33~км. Расстояние по лесной дороге от Сосновки до Ясенево равно 32~км.
+
+\begin{task}{1}
+Пользуясь описанием, определите, какими цифрами на плане обозначены населённые пункты. В ответ запишите полученную последовательность четырёх цифр.\par\smallskip
+\begin{tabular}{|l|*{4}{>{\centering\arraybackslash}p{27mm}|}}\hline
+\textbf{Насел. пункты} & д. Липки & с. Горки & ст. Заречная & д. Ясенево\\\hline
+\textbf{Цифры} &&&&\\\hline
+\end{tabular}
+\end{task}
+
+\begin{task}{2}
+На сколько процентов скорость, с которой Маша с мамой едут по грунтовой дороге, меньше их скорости по шоссе?
+\otvet
+\end{task}
+
+\begin{task}{3}
+Найдите расстояние от деревни Липки до станции Заречная по прямой грунтовой дороге. Ответ дайте в километрах.
+\otvet
+\end{task}
+
+\begin{task}{4}
+Сколько минут затратят на дорогу Маша с мамой, если поедут на станцию через деревню Ясенево?
+\otvet
+\end{task}
+
+\begin{task}{5}
+На грунтовых дорогах мамина машина расходует 8,4 литра бензина на 100~км. Известно, что на путь из Сосновки до Заречной по шоссе через Горки и на путь через Липки по прямой грунтовой дороге ей необходим один и тот же объём бензина. Сколько литров бензина на 100~км мамина машина расходует на шоссе?
+\otvet
+\end{task}
+
+\begin{task}{6}
+Найдите значение выражения $\displaystyle 1\frac{3}{5}:\left(\frac{11}{12}-\frac{2}{3}\right)$.
+\otvet
+\end{task}
+
+\begin{task}{7}
+Между какими числами заключено число $\sqrt{95}$?\par\smallskip
+\begin{tabularx}{\linewidth}{XXXX}
+1) 94 и 96 & 2) 4 и 5 & 3) 9 и 10 & 4) 47 и 48
+\end{tabularx}
+\otvetbox
+\end{task}
+
+\begin{task}{8}
+Найдите значение выражения $\dfrac{(2\cdot 7)^5}{2^3\cdot 7^4}$.
+\otvet
+\end{task}
+
+\begin{task}{9}
+Найдите корень уравнения $4-9x=2x+26$.
+\otvet
+\end{task}
+
+\begin{task}{10}
+На полке стоят 25 одинаковых на вид пачек чая, в 7 из них — зелёный чай, в остальных — чёрный. Найдите вероятность того, что в случайно выбранной пачке окажется зелёный чай.
+\otvet
+\end{task}
+
+\begin{task}{11}
+На рисунках изображены графики функций вида $y=kx+b$. Установите соответствие между графиками функций и знаками коэффициентов $k$ и $b$.\par\smallskip
+\centerline{\textbf{ГРАФИКИ}}\smallskip
+\newcommand{\grid}[2]{%
+\begin{tikzpicture}[scale=0.3]
+\draw[gray!60,very thin] (-4,-4) grid (4,4);
+\draw[->,thick] (-4.3,0)--(4.5,0) node[right]{\small $x$};
+\draw[->,thick] (0,-4.3)--(0,4.5) node[above]{\small $y$};
+\node[below left,font=\scriptsize] at (0,0) {0};
+\node[below,font=\scriptsize] at (1,0) {1};\node[left,font=\scriptsize] at (0,1) {1};
+\begin{scope}\clip (-4,-4) rectangle (4,4);\draw[very thick,domain=-4:4] plot (\x,{#1});\end{scope}
+\node at (-5.2,4) {#2)};
+\end{tikzpicture}}
+\centerline{\grid{2*\x-1}{А}\hspace{8mm}\grid{-\x-2}{Б}\hspace{8mm}\grid{-0.5*\x+2}{В}}
+\smallskip
+\centerline{\textbf{КОЭФФИЦИЕНТЫ}}\smallskip
+\begin{tabularx}{\linewidth}{XXX}
+1) $k<0,\ b>0$ & 2) $k>0,\ b<0$ & 3) $k<0,\ b<0$
+\end{tabularx}
+\par\smallskip
+В таблице под каждой буквой укажите соответствующий номер.\par\smallskip
+Ответ:~\begin{tabular}{|c|c|c|}\hline А & Б & В\\\hline\rule{0pt}{5mm}\hspace{4mm}&\hspace{4mm}&\hspace{4mm}\\\hline\end{tabular}
+\end{task}
+
+\begin{task}{12}
+Мощность постоянного тока (в ваттах) вычисляется по формуле $P=I^2R$, где $I$ — сила тока (в амперах), $R$ — сопротивление (в омах). Пользуясь этой формулой, найдите сопротивление $R$, если мощность составляет 98~Вт, а сила тока равна 3,5~А. Ответ дайте в омах.
+\otvet
+\end{task}
+
+\begin{task}{13}
+Укажите решение неравенства $5x-3(2x+1)\geqslant x+7$.\par\medskip
+\newcommand{\nl}[3]{% #1 point, #2 label, #3 direction (l/r)
+\begin{tikzpicture}[scale=0.55]
+\draw[->,thick] (0,0)--(6.6,0) node[below]{\small $x$};
+\ifx l#3\fill[pattern=north east lines] (0.1,0) rectangle (#1,0.28);\draw (0.1,0.28)--(#1,0.28);
+\else\fill[pattern=north east lines] (#1,0) rectangle (6.2,0.28);\draw (#1,0.28)--(6.2,0.28);\fi
+\fill (#1,0) circle (2.6pt); \node[below] at (#1,0) {\small #2};
+\end{tikzpicture}}
+\begin{tabularx}{\linewidth}{XX}
+1) \nl{2.8}{$-5$}{r} & 2) \nl{2.8}{$-5$}{l}\\[3mm]
+3) \nl{3.6}{$5$}{l} & 4) \nl{3.6}{$5$}{r}
+\end{tabularx}
+\otvetbox
+\end{task}
+
+\begin{task}{14}
+При свободном падении тело проходит в первую секунду 5~м, а в каждую следующую секунду — на 10~м больше, чем в предыдущую. Какое расстояние (в метрах) пройдёт тело за первые 6 секунд падения?
+\otvet
+\end{task}
+
+\begin{task}{15}
+\begin{minipage}[t]{0.68\linewidth}\vspace{0pt}
+В треугольнике $ABC$ угол $C$ равен $90^\circ$, $AC=12$, $\cos A=0{,}6$. Найдите $AB$.
+\otvet
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (C) at (0,0);\coordinate (A) at (2.4,0);\coordinate (B) at (0,1.8);
+\draw[thick] (A)--(B)--(C)--cycle;\draw (0.22,0)--(0.22,0.22)--(0,0.22);
+\node[below left] at (C){$C$};\node[below right] at (A){$A$};\node[above left] at (B){$B$};
+\end{tikzpicture}
+\end{minipage}
+\end{task}
+
+\begin{task}{16}
+\begin{minipage}[t]{0.68\linewidth}\vspace{0pt}
+Четырёхугольник $ABCD$ вписан в окружность. Угол $ABC$ равен $104^\circ$, угол $CAD$ равен $41^\circ$. Найдите угол $ABD$. Ответ дайте в градусах.
+\otvet
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.35]
+\draw[thick] (0,0) circle (1);
+\coordinate (A) at (210:1);\coordinate (B) at (128:1);\coordinate (C) at (58:1);\coordinate (D) at (-24:1);
+\draw (A)--(B)--(C)--(D)--cycle;\draw (A)--(C);\draw (B)--(D);
+\node at (210:1.2){$A$};\node at (128:1.2){$B$};\node at (58:1.2){$C$};\node at (-24:1.2){$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{task}
+
+\begin{task}{17}
+\begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+Высота $BH$ ромба $ABCD$ делит его сторону $AD$ на отрезки $AH=5$ и $HD=8$. Найдите площадь ромба.
+\otvet
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.19]
+\coordinate (A) at (0,0);\coordinate (D) at (13,0);\coordinate (B) at (5,12);\coordinate (C) at (18,12);\coordinate (H) at (5,0);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\draw (B)--(H);\draw (5,0)--(5,1.2)--(6.2,1.2)--(6.2,0);
+\node[below left] at (A){$A$};\node[above left] at (B){$B$};\node[above right] at (C){$C$};\node[below right] at (D){$D$};\node[below] at (H){$H$};
+\end{tikzpicture}
+\end{minipage}
+\end{task}
+
+\begin{task}{18}
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+На клетчатой бумаге с размером клетки $1\times1$ изображён треугольник. Найдите его площадь.
+\otvet
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+\draw[gray!70,thin] (0,0) grid (10,6);
+\draw[very thick] (1,1)--(8,1)--(3,5)--cycle;
+\end{tikzpicture}
+\end{minipage}
+\end{task}
+
+\begin{task}{19}
+Какое из следующих утверждений является истинным высказыванием?
+\begin{enumerate}[label=\arabic*),leftmargin=6mm]
+\item Все углы любого ромба равны.
+\item Площадь трапеции равна произведению её средней линии на высоту.
+\item Касательная к окружности параллельна радиусу, проведённому в точку касания.
+\end{enumerate}
+В ответе запишите номер выбранного утверждения.
+\otvet
+\end{task}
+
+\parttwo
+
+\begin{task}{20}
+Решите уравнение $x^4=(2x-15)^2$.
+\end{task}
+
+\begin{task}{21}
+Моторная лодка прошла против течения реки 112~км и вернулась в пункт отправления, затратив на обратный путь на 6 часов меньше. Найдите скорость лодки в неподвижной воде, если скорость течения равна 3~км/ч. Ответ дайте в км/ч.
+\end{task}
+
+\begin{task}{22}
+Постройте график функции
+\[y=\frac{x^4-13x^2+36}{(x-3)(x+2)}\]
+и определите, при каких значениях $m$ прямая $y=m$ имеет с графиком ровно одну общую точку.
+\end{task}
+
+\begin{task}{23}
+Биссектрисы углов $A$ и $B$ при боковой стороне $AB$ трапеции $ABCD$ пересекаются в точке $F$. Найдите $AB$, если $AF=24$, $BF=10$.
+\end{task}
+
+\begin{task}{24}
+Основания $BC$ и $AD$ трапеции $ABCD$ равны соответственно 5 и 20, $BD=10$. Докажите, что треугольники $CBD$ и $BDA$ подобны.
+\end{task}
+
+\begin{task}{25}
+В треугольнике $ABC$ биссектриса $BE$ и медиана $AD$ перпендикулярны и имеют одинаковую длину, равную 48. Найдите стороны треугольника $ABC$.
+\end{task}
+

@@ -36,6 +36,18 @@
 | Подобие | 8, 10–11 | [dz-podobie.pdf](otvety/dz/dz-podobie.pdf) |
 | Теоремы синусов и косинусов | 9, 10–11 | [dz-sinusy-kosinusy.pdf](otvety/dz/dz-sinusy-kosinusy.pdf) |
 
+## Варианты ОГЭ по математике
+
+Ответы ко всем 25 заданиям и полные решения части 2.
+
+| Вариант | Класс | Ответы и решения |
+|---|---|---|
+| Вариант № 1 (1–5: дорога на станцию) | 9 | [oge-matematika-variant-01.pdf](otvety/oge/oge-matematika-variant-01.pdf) |
+| Вариант № 2 (1–5: план участка) | 9 | [oge-matematika-variant-02.pdf](otvety/oge/oge-matematika-variant-02.pdf) |
+| Вариант № 3 (1–5: тарифы на электроэнергию) | 9 | [oge-matematika-variant-03.pdf](otvety/oge/oge-matematika-variant-03.pdf) |
+| Вариант № 4 (1–5: печь для бани) | 9 | [oge-matematika-variant-04.pdf](otvety/oge/oge-matematika-variant-04.pdf) |
+| Вариант № 5 (1–5: теплица) | 9 | [oge-matematika-variant-05.pdf](otvety/oge/oge-matematika-variant-05.pdf) |
+
 ## Генератор (`generator/`)
 
 Скрипты, которыми сделаны карточки, ДЗ и сайт. Нужны Python 3, Pillow, Playwright (Chromium),
@@ -52,6 +64,7 @@ poppler (`pdftoppm`, `pdfinfo`) и шрифты Inter и Latin Modern Roman.
 - `make_parallelnost.py` — конспект «Параллельность прямых» и ответы, `make_hw_parallelnost.py` — ДЗ и ответы (чертежи в `par_figs.py`), `check_parallelnost.py` — проверка углов
 - `make_podobie.py` — конспект «Подобие» и ответы, `make_hw_podobie.py` — ДЗ и ответы (чертежи в `sim_figs.py`), `check_podobie.py` — проверка ответов
 - `make_sin_cos.py` — конспект «Теоремы синусов и косинусов» и ответы, `make_hw_sin_cos.py` — ДЗ и ответы (чертежи в `sc_figs.py`), `check_sin_cos.py` — проверка ответов
+- `oge_variants/` — варианты ОГЭ по математике (LaTeX, нужен XeLaTeX и шрифт Liberation Serif): `python3 build.py [номера]` собирает варианты и ключи в `out/`; `check_variant1.py`, `check_variants2_5.py` — проверка всех ответов (нужен sympy)
 - `build_site.py` — сборка сайта в папку `site/` для репозитория `studying`
 
 Скрипты пишут результат в свою же папку и ждут там же исходные PNG/PDF.

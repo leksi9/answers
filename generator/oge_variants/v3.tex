@@ -1,0 +1,200 @@
+\varhead{3}
+\partone
+\readbox
+
+\setlength{\parindent}{1.5em}\indent
+В квартире Ирины Сергеевны установлен двухтарифный счётчик электроэнергии. При двухтарифном учёте сутки делятся на две зоны: дневную (с 7:00 до 23:00) и ночную (с 23:00 до 7:00). В дневной зоне 1~кВт$\cdot$ч электроэнергии стоит 7,00~руб., в ночной — 3,50~руб. При однотарифном учёте стоимость 1~кВт$\cdot$ч не зависит от времени суток и составляет 6,20~руб.
+
+\indent На графике точками показан расход электроэнергии (в кВт$\cdot$ч) в квартире Ирины Сергеевны в дневной и ночной зонах за каждый месяц 2026 года. Для наглядности точки соединены линиями.
+\setlength{\parindent}{0pt}
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.048cm]
+  \foreach \yy in {40,45,...,140} \draw[gray!45,very thin] (0.5,\yy)--(12.5,\yy);
+  \foreach \yy in {40,50,...,140} \node[left,font=\scriptsize] at (0.5,\yy) {\yy};
+  \foreach \xx in {1,...,12} {\draw[gray!45,very thin] (\xx,40)--(\xx,140); \node[below,font=\scriptsize] at (\xx,40) {\xx};}
+  \draw[thick] (0.5,40)--(12.5,40); \draw[thick] (0.5,40)--(0.5,144);
+  \node[above right,font=\scriptsize] at (0.5,140) {кВт$\cdot$ч};
+  \node[font=\scriptsize] at (12.9,36) {месяц};
+  \draw[very thick] plot coordinates {(1,130)(2,120)(3,115)(4,105)(5,100)(6,90)(7,85)(8,95)(9,100)(10,110)(11,120)(12,135)};
+  \foreach \xx/\yy in {1/130,2/120,3/115,4/105,5/100,6/90,7/85,8/95,9/100,10/110,11/120,12/135} \fill (\xx,\yy) circle (2.2pt);
+  \draw[very thick,dash pattern=on 4pt off 2.5pt] plot coordinates {(1,60)(2,65)(3,60)(4,55)(5,50)(6,55)(7,60)(8,60)(9,55)(10,50)(11,55)(12,65)};
+  \foreach \xx/\yy in {1/60,2/65,3/60,4/55,5/50,6/55,7/60,8/60,9/55,10/50,11/55,12/65} \draw[fill=white,thick] (\xx,\yy) circle (2.2pt);
+\end{tikzpicture}\\[1mm]
+\small
+\begin{tikzpicture}[baseline=-0.6ex]\draw[very thick](0,0)--(0.8,0);\fill (0.4,0) circle (2.2pt);\end{tikzpicture}~дневная зона\qquad
+\begin{tikzpicture}[baseline=-0.6ex]\draw[very thick,dash pattern=on 4pt off 2.5pt](0,0)--(0.8,0);\draw[fill=white,thick] (0.4,0) circle (2.2pt);\end{tikzpicture}~ночная зона
+\end{center}
+
+\begin{task}{1}
+Пользуясь графиком, поставьте в соответствие каждому из указанных периодов времени характеристику расхода электроэнергии.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}X@{}}
+\centering\textbf{ПЕРИОДЫ} & \centering\arraybackslash\textbf{ХАРАКТЕРИСТИКИ}\\[1mm]
+А) апрель — май & 1) расход в дневной зоне уменьшился, а в ночной — увеличился\\
+Б) ноябрь — декабрь & 2) расход в обеих зонах увеличился\\
+В) январь — февраль & 3) расход в обеих зонах уменьшился\\
+Г) июль — август & 4) расход в дневной зоне увеличился, а в ночной — не изменился
+\end{tabularx}
+\par\smallskip В таблице под каждой буквой укажите соответствующий номер.
+\otvetabvg
+\end{task}
+
+\begin{task}{2}
+Сколько рублей заплатила Ирина Сергеевна за электроэнергию, израсходованную в мае?
+\otvet
+\end{task}
+
+\begin{task}{3}
+Сколько рублей пришлось бы заплатить за электроэнергию, израсходованную в мае, при однотарифном учёте?
+\otvet
+\end{task}
+
+\begin{task}{4}
+На сколько процентов стоимость 1~кВт$\cdot$ч электроэнергии в ночной зоне меньше, чем в дневной?
+\otvet
+\end{task}
+
+\begin{task}{5}
+Замена однотарифного счётчика на двухтарифный обошлась Ирине Сергеевне в 2200~руб. Через сколько месяцев эта замена окупится, если каждый месяц расход электроэнергии в каждой зоне будет таким же, как в мае?
+\otvet
+\end{task}
+
+\begin{task}{6}
+Найдите значение выражения $(2{,}5-4{,}3)\cdot1{,}5$.
+\otvet
+\end{task}
+
+\begin{task}{7}
+На координатной прямой отмечено число $a$.\par\smallskip
+\centerline{\begin{tikzpicture}[x=1.3cm]
+\draw[->,thick] (-3.7,0)--(1.6,0);
+\foreach \t in {-3,-2,-1,0,1} {\draw (\t,0.08)--(\t,-0.08); \node[below,font=\small] at (\t,-0.05) {$\t$};}
+\fill (-2.4,0) circle (2.3pt); \node[above] at (-2.4,0.05) {$a$};
+\end{tikzpicture}}\par\smallskip
+Какое из утверждений относительно этого числа является верным?\par\smallskip
+\begin{tabularx}{\linewidth}{XXXX}
+1) $a+3<0$ & 2) $a^2>4$ & 3) $2-a<0$ & 4) $a+2>0$
+\end{tabularx}
+\otvetbox
+\end{task}
+
+\begin{task}{8}
+Найдите значение выражения $\left(a^{-3}\right)^4\cdot a^{14}$ при $a=3$.
+\otvet
+\end{task}
+
+\begin{task}{9}
+Найдите корень уравнения $\dfrac{x-7}{5}=\dfrac{x}{3}$.
+\otvet
+\end{task}
+
+\begin{task}{10}
+В случайном эксперименте симметричную монету бросают дважды. Найдите вероятность того, что орёл выпадет ровно один раз.
+\otvet
+\end{task}
+
+\begin{task}{11}
+Установите соответствие между графиками функций и формулами, которые их задают.\par\smallskip
+\centerline{\textbf{ГРАФИКИ}}\smallskip
+\centerline{\graphbox{А}{\draw[very thick,domain=0.5:4,samples=50] plot (\x,{2/\x});\draw[very thick,domain=-4:-0.5,samples=50] plot (\x,{2/\x});}\hspace{8mm}%
+\graphbox{Б}{\draw[very thick,domain=0.125:4,samples=80] plot (\x,{0.5/\x});\draw[very thick,domain=-4:-0.125,samples=80] plot (\x,{0.5/\x});}\hspace{8mm}%
+\graphbox{В}{\draw[very thick,domain=0.5:4,samples=50] plot (\x,{-2/\x});\draw[very thick,domain=-4:-0.5,samples=50] plot (\x,{-2/\x});}}
+\smallskip
+\centerline{\textbf{ФОРМУЛЫ}}\smallskip
+\begin{tabularx}{\linewidth}{XXX}
+1) $y=\dfrac{2}{x}$ & 2) $y=-\dfrac{2}{x}$ & 3) $y=\dfrac{1}{2x}$
+\end{tabularx}
+\par\smallskip В таблице под каждой буквой укажите соответствующий номер.
+\otvetabv
+\end{task}
+
+\begin{task}{12}
+Центростремительное ускорение при движении по окружности (в м/с$^2$) можно вычислить по формуле $a=\omega^2R$, где $\omega$ — угловая скорость (в с$^{-1}$), $R$ — радиус окружности (в метрах). Пользуясь этой формулой, найдите радиус $R$, если угловая скорость равна 4~с$^{-1}$, а центростремительное ускорение равно 64~м/с$^2$. Ответ дайте в метрах.
+\otvet
+\end{task}
+
+\begin{task}{13}
+Укажите решение неравенства $x^2-9<0$.\par\medskip
+\begin{tabularx}{\linewidth}{XX}
+1) \numline{\hatch{0.1}{2}\hatch{4.2}{6.2}\opt{2}{$-3$}\opt{4.2}{$3$}} & 2) \numline{\hatch{0.1}{4.2}\opt{4.2}{$3$}}\\[4mm]
+3) \numline{\hatch{2}{6.2}\opt{2}{$-3$}} & 4) \numline{\hatch{2}{4.2}\opt{2}{$-3$}\opt{4.2}{$3$}}
+\end{tabularx}
+\otvetbox
+\end{task}
+
+\begin{task}{14}
+В лаборатории выращивают колонию бактерий. Каждый час число бактерий удваивается. В начале наблюдения в колонии было 50 бактерий. Сколько бактерий будет в колонии через 6 часов?
+\otvet
+\end{task}
+
+\begin{task}{15}
+\withfig[0.36]{В треугольнике $ABC$ проведена биссектриса $AL$, угол $ALC$ равен $112^\circ$, угол $ABC$ равен $106^\circ$. Найдите угол $ACB$. Ответ дайте в градусах.\otvet}
+{\begin{tikzpicture}[scale=1]
+\coordinate (A) at (0,0);\coordinate (C) at (5,0);\coordinate (B) at (4.492,0.955);
+\coordinate (L) at ($(B)!0.4788!(C)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw (A)--(L);
+\node[left] at (A){$A$};\node[above] at (B){$B$};\node[right] at (C){$C$};\node[above right=-2pt] at (L){$L$};
+\end{tikzpicture}}
+\end{task}
+
+\begin{task}{16}
+\withfig{Касательные в точках $A$ и $B$ к окружности с центром $O$ пересекаются под углом $72^\circ$. Найдите угол $ABO$. Ответ дайте в градусах.\otvet}
+{\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1);
+\coordinate (O) at (0,0);\coordinate (A) at (54:1);\coordinate (B) at (-54:1);\coordinate (P) at (1.701,0);
+\draw (A)--(P)--(B);\draw (O)--(A);\draw (O)--(B);\draw (A)--(B);\fill (O) circle (1pt);
+\node at (54:1.22){$A$};\node at (-54:1.22){$B$};\node[left] at (O){$O$};
+\end{tikzpicture}}
+\end{task}
+
+\begin{task}{17}
+\withfig{Диагональ прямоугольника образует угол $51^\circ$ с одной из его сторон. Найдите острый угол между диагоналями этого прямоугольника. Ответ дайте в градусах.\otvet}
+{\begin{tikzpicture}[scale=0.8]
+\draw[thick] (0,0) rectangle (3,2.43);\draw (0,0)--(3,2.43);\draw (0,2.43)--(3,0);
+\end{tikzpicture}}
+\end{task}
+
+\begin{task}{18}
+\withfig[0.4]{На клетчатой бумаге с размером клетки $1\times1$ изображён ромб. Найдите его площадь.\otvet}
+{\begin{tikzpicture}[scale=0.42]
+\draw[gray!70,thin] (0,0) grid (10,6);
+\draw[very thick] (1,3)--(5,5)--(9,3)--(5,1)--cycle;
+\end{tikzpicture}}
+\end{task}
+
+\begin{task}{19}
+Какое из следующих утверждений является истинным высказыванием?
+\begin{enumerate}[label=\arabic*),leftmargin=6mm]
+\item Вертикальные углы равны.
+\item Диагонали любого ромба равны.
+\item Если угол острый, то смежный с ним угол также является острым.
+\end{enumerate}
+В ответе запишите номер выбранного утверждения.
+\otvet
+\end{task}
+
+\parttwo
+
+\begin{task}{20}
+Решите неравенство $(x-3)^2<\sqrt5\,(x-3)$.
+\end{task}
+
+\begin{task}{21}
+Смешав 30-процентный и 60-процентный растворы кислоты и добавив 10~кг чистой воды, получили 36-процентный раствор кислоты. Если бы вместо 10~кг воды добавили 10~кг 50-процентного раствора той же кислоты, то получили бы 41-процентный раствор кислоты. Сколько килограммов 30-процентного раствора использовали для получения смеси?
+\end{task}
+
+\begin{task}{22}
+Постройте график функции $y=x^2-3|x|-x$ и определите, при каких значениях $m$ прямая $y=m$ имеет с графиком ровно три общие точки.
+\end{task}
+
+\begin{task}{23}
+Найдите боковую сторону $AB$ трапеции $ABCD$, если углы $ABC$ и $BCD$ равны соответственно $30^\circ$ и $135^\circ$, а $CD=29$.
+\end{task}
+
+\begin{task}{24}
+В параллелограмме $ABCD$ проведены перпендикуляры $BE$ и $DF$ к диагонали $AC$. Докажите, что $BFDE$ — параллелограмм.
+\end{task}
+
+\begin{task}{25}
+В треугольнике $ABC$ известны длины сторон $AB=40$, $AC=64$, точка $O$ — центр окружности, описанной около треугольника $ABC$. Прямая $BD$, перпендикулярная прямой $AO$, пересекает сторону $AC$ в точке $D$. Найдите $CD$.
+\end{task}

@@ -1,0 +1,199 @@
+\varhead{2}
+\partone
+\readbox
+
+\setlength{\parindent}{1.5em}\indent
+На плане изображён участок прямоугольной формы (сторона каждой клетки на плане равна 1~м). Въезд на участок возможен только через ворота. Если войти через ворота, то справа от них находится баня, а слева — гараж. Напротив ворот, в глубине участка, стоит жилой дом. Справа от дома расположена теплица, а слева — огород. Все дорожки на участке имеют ширину 1~м и вымощены тротуарной плиткой размером $50\times50$~см. На плане дорожки закрашены серым.
+\setlength{\parindent}{0pt}
+
+\begin{center}
+\begin{tikzpicture}[x=0.26cm,y=0.26cm,pt/.style={circle,draw,fill=white,inner sep=1pt,minimum size=12pt,font=\small\bfseries}]
+  % дорожки
+  \foreach \a/\b/\c/\d in {15/0/16/11, 4/8/26/9, 25/9/26/12, 4/9/5/10, 16/3/20/4, 8/3/15/4}
+     \fill[gray!45] (\a,\b) rectangle (\c,\d);
+  \draw[gray!55,very thin] (0,0) grid (30,20);
+  % объекты
+  \draw[very thick,fill=white] (11,11) rectangle (20,19);   % дом
+  \draw[very thick,fill=white] (20,1) rectangle (26,5);     % баня
+  \draw[very thick,fill=white] (2,1) rectangle (8,6);       % гараж
+  \draw[very thick] (23,12) rectangle (29,16);              % теплица
+  \foreach \yy in {13,14,15} \draw[thin] (23.4,\yy)--(28.6,\yy);
+  \draw[very thick] (1,10) rectangle (8,18);                % огород
+  \foreach \xx in {2,3.5,5,6.5} \draw[thin,dash pattern=on 2pt off 2pt] (\xx,10.6)--(\xx,17.4);
+  \node[pt] at (26,14) {1}; \node[pt] at (5,3.5) {2}; \node[pt] at (4.5,14) {3};
+  \node[pt] at (15.5,15) {4}; \node[pt] at (23,3) {5};
+  % граница и ворота
+  \draw[line width=1.6pt] (14,0)--(0,0)--(0,20)--(30,20)--(30,0)--(17,0);
+  \draw[line width=1.6pt] (14,0)--(14,-0.6); \draw[line width=1.6pt] (17,0)--(17,-0.6);
+  \node[below,font=\small] at (15.5,-0.5) {ворота};
+  % масштаб
+  \draw[|-|] (27,-1.2)--(28,-1.2) node[right,font=\scriptsize] {1 м};
+\end{tikzpicture}
+\end{center}
+
+\begin{task}{1}
+Для объектов, указанных в таблице, определите, какими цифрами они обозначены на плане. Заполните таблицу, в ответ запишите последовательность четырёх цифр.\par\smallskip
+\begin{tabular}{|l|*{4}{>{\centering\arraybackslash}p{27mm}|}}\hline
+\textbf{Объекты} & дом & баня & гараж & теплица\\\hline
+\textbf{Цифры} &&&&\\\hline
+\end{tabular}
+\end{task}
+
+\begin{task}{2}
+Найдите площадь, которую занимает жилой дом. Ответ дайте в квадратных метрах.
+\otvet
+\end{task}
+
+\begin{task}{3}
+Тротуарная плитка продаётся в упаковках по 10 штук. Сколько упаковок плитки нужно купить, чтобы выложить все дорожки на участке?
+\otvet
+\end{task}
+
+\begin{task}{4}
+На сколько процентов площадь, которую занимает жилой дом, больше площади, которую занимает баня?
+\otvet
+\end{task}
+
+\begin{task}{5}
+Хозяин участка планирует установить в доме систему отопления и выбирает между газовым и электрическим котлом. Цены на оборудование, расход газа, мощность электрокотла и тарифы приведены в таблице.\par\smallskip
+{\small\begin{tabular}{|p{27mm}|>{\centering\arraybackslash}p{30mm}|>{\centering\arraybackslash}p{40mm}|>{\centering\arraybackslash}p{35mm}|}\hline
+\textbf{Нагреватель} & \textbf{Оборудование и монтаж} & \textbf{Средний расход газа / мощность} & \textbf{Стоимость газа / электроэнергии}\\\hline
+Газовый котёл & 28\,000 руб. & 1,2 куб.~м/ч & 6 руб. за 1 куб.~м\\\hline
+Электрический котёл & 15\,000 руб. & 5,6 кВт & 5 руб. за 1 кВт$\cdot$ч\\\hline
+\end{tabular}}\par\smallskip
+Хозяин выбрал газовый котёл. Через сколько часов непрерывной работы котла экономия от использования газа вместо электричества компенсирует разницу в стоимости оборудования и монтажа?
+\otvet
+\end{task}
+
+\begin{task}{6}
+Найдите значение выражения $0{,}7\cdot(-10)^3+4\cdot(-10)^2-63$.
+\otvet
+\end{task}
+
+\begin{task}{7}
+Какое из данных чисел принадлежит отрезку $[4;\,5]$?\par\smallskip
+\begin{tabularx}{\linewidth}{XXXX}
+1) $\dfrac{11}{3}$ & 2) $\dfrac{13}{3}$ & 3) $\dfrac{16}{3}$ & 4) $\dfrac{17}{3}$
+\end{tabularx}
+\otvetbox
+\end{task}
+
+\begin{task}{8}
+Найдите значение выражения $\sqrt{5\cdot18}\cdot\sqrt{10}$.
+\otvet
+\end{task}
+
+\begin{task}{9}
+Решите уравнение $x^2+4x-21=0$. Если уравнение имеет более одного корня, в ответ запишите меньший из корней.
+\otvet
+\end{task}
+
+\begin{task}{10}
+В соревнованиях по прыжкам в воду участвуют 40 спортсменов: 12 из России, 16 из Китая, остальные — из Индии. Порядок выступлений определяется жребием. Найдите вероятность того, что спортсмен, выступающий первым, окажется из Индии.
+\otvet
+\end{task}
+
+\begin{task}{11}
+На рисунках изображены графики функций вида $y=ax^2+bx+c$. Установите соответствие между графиками функций и знаками коэффициентов $a$ и $c$.\par\smallskip
+\centerline{\textbf{ГРАФИКИ}}\smallskip
+\centerline{\graphbox{А}{\draw[very thick,domain=-4:4,samples=60] plot (\x,{\x*\x+2*\x+2});}\hspace{8mm}%
+\graphbox{Б}{\draw[very thick,domain=-4:4,samples=60] plot (\x,{\x*\x-2*\x-3});}\hspace{8mm}%
+\graphbox{В}{\draw[very thick,domain=-4:4,samples=60] plot (\x,{-\x*\x+2*\x+3});}}
+\smallskip
+\centerline{\textbf{КОЭФФИЦИЕНТЫ}}\smallskip
+\begin{tabularx}{\linewidth}{XXX}
+1) $a>0,\ c<0$ & 2) $a<0,\ c>0$ & 3) $a>0,\ c>0$
+\end{tabularx}
+\par\smallskip В таблице под каждой буквой укажите соответствующий номер.
+\otvetabv
+\end{task}
+
+\begin{task}{12}
+Перевести значение температуры по шкале Цельсия в шкалу Фаренгейта позволяет формула $t_F=1{,}8\,t_C+32$, где $t_C$ — температура в градусах Цельсия, $t_F$ — температура в градусах Фаренгейта. Скольким градусам по шкале Цельсия соответствует $-4$ градуса по шкале Фаренгейта?
+\otvet
+\end{task}
+
+\begin{task}{13}
+Укажите решение системы неравенств $\begin{cases}x+2>0,\\ 6-2x\geqslant0.\end{cases}$\par\medskip
+\begin{tabularx}{\linewidth}{XX}
+1) \numline{\hatch{0.1}{2}\opt{2}{$-2$}} & 2) \numline{\hatch{2}{4.2}\opt{2}{$-2$}\cpt{4.2}{$3$}}\\[4mm]
+3) \numline{\hatch{4.2}{6.2}\cpt{4.2}{$3$}} & 4) \numline{\hatch{0.1}{2}\hatch{4.2}{6.2}\opt{2}{$-2$}\cpt{4.2}{$3$}}
+\end{tabularx}
+\otvetbox
+\end{task}
+
+\begin{task}{14}
+В амфитеатре 14 рядов. В первом ряду 22 места, а в каждом следующем — на 3 места больше, чем в предыдущем. Сколько мест в последнем ряду амфитеатра?
+\otvet
+\end{task}
+
+\begin{task}{15}
+\withfig{В треугольнике $ABC$ известно, что $AC=BC$, угол $C$ равен $52^\circ$. Найдите внешний угол $CBD$. Ответ дайте в градусах.\otvet}
+{\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (0,0);\coordinate (B) at (2.4,0);\coordinate (C) at (1.2,2.46);\coordinate (D) at (3.6,0);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[thick] (B)--(D);
+\node[below left] at (A){$A$};\node[below] at (B){$B$};\node[above] at (C){$C$};\node[below] at (D){$D$};
+\end{tikzpicture}}
+\end{task}
+
+\begin{task}{16}
+\withfig{Отрезки $AC$ и $BD$ — диаметры окружности с центром $O$. Угол $ACB$ равен $38^\circ$. Найдите угол $AOD$. Ответ дайте в градусах.\otvet}
+{\begin{tikzpicture}[scale=1.0]
+\draw[thick] (0,0) circle (1);
+\coordinate (O) at (0,0);\coordinate (A) at (200:1);\coordinate (C) at (20:1);\coordinate (B) at (124:1);\coordinate (D) at (304:1);
+\draw (A)--(C);\draw (B)--(D);\draw (B)--(C);\fill (O) circle (1pt);
+\node at (200:1.2){$A$};\node at (20:1.2){$C$};\node at (124:1.2){$B$};\node at (304:1.2){$D$};\node[above right=-1pt] at (O){\small $O$};
+\end{tikzpicture}}
+\end{task}
+
+\begin{task}{17}
+\withfig[0.34]{Основания трапеции равны 17 и 7, а её площадь равна 96. Найдите высоту трапеции.\otvet}
+{\begin{tikzpicture}[scale=0.19]
+\draw[thick] (0,0)--(17,0)--(11,8)--(4,8)--cycle;\draw[dashed] (4,8)--(4,0);\draw (4,0)--(4,1)--(5,1)--(5,0);
+\end{tikzpicture}}
+\end{task}
+
+\begin{task}{18}
+\withfig[0.4]{На клетчатой бумаге изображён угол. Найдите тангенс этого угла.\otvet}
+{\begin{tikzpicture}[scale=0.34]
+\draw[gray!70,thin] (0,0) grid (10,8);
+\draw[very thick] (9,1)--(1,1)--(4,7);
+\end{tikzpicture}}
+\end{task}
+
+\begin{task}{19}
+Какое из следующих утверждений является истинным высказыванием?
+\begin{enumerate}[label=\arabic*),leftmargin=6mm]
+\item Если две стороны и угол одного треугольника равны соответственно двум сторонам и углу другого треугольника, то такие треугольники равны.
+\item Через любые три точки проходит ровно одна окружность.
+\item Сумма углов выпуклого четырёхугольника равна $360^\circ$.
+\end{enumerate}
+В ответе запишите номер выбранного утверждения.
+\otvet
+\end{task}
+
+\parttwo
+
+\begin{task}{20}
+Решите систему уравнений $\begin{cases}3x^2+2y^2=50,\\ 12x^2+8y^2=50x.\end{cases}$
+\end{task}
+
+\begin{task}{21}
+Два насоса, работая вместе, наполняют бассейн за 12 часов. Первый насос, работая отдельно, наполняет бассейн на 10 часов быстрее, чем второй. За сколько часов наполняет бассейн первый насос, работая отдельно?
+\end{task}
+
+\begin{task}{22}
+Постройте график функции $y=|x|(x+2)-3x$. Определите, при каких значениях $m$ прямая $y=m$ имеет с графиком ровно две общие точки.
+\end{task}
+
+\begin{task}{23}
+Катеты прямоугольного треугольника равны 15 и 20. Найдите высоту, проведённую к гипотенузе.
+\end{task}
+
+\begin{task}{24}
+Биссектрисы углов $B$ и $C$ трапеции $ABCD$ пересекаются в точке $O$, лежащей на стороне $AD$. Докажите, что точка $O$ равноудалена от прямых $AB$, $BC$ и $CD$.
+\end{task}
+
+\begin{task}{25}
+Окружности радиусов 25 и 100 касаются внешним образом. Точки $A$ и $B$ лежат на первой окружности, точки $C$ и $D$ — на второй. При этом $AC$ и $BD$ — общие касательные окружностей. Найдите расстояние между прямыми $AB$ и $CD$.
+\end{task}
