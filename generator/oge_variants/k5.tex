@@ -31,7 +31,7 @@ $D=99^2+400=101^2$, $v=\frac{99+101}{10}=20$ (второй корень отри
 \end{minipage}\hfill
 \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
 \begin{tikzpicture}[x=0.3cm,y=0.3cm]
-\draw[gray!40,very thin] (-14,-1) grid (2,9);
+\draw[gray!40,very thin,step={(1,1)}] (-14,-1) grid (2,9);
 \draw[->] (-14.2,0)--(2.4,0) node[right]{\small $x$};
 \draw[->] (0,-1.2)--(0,9.5) node[above]{\small $y$};
 \draw[very thick,domain=-4:0.9,samples=40] plot (\x,{(\x+2)*(\x+2)});

@@ -30,7 +30,7 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
 \begin{tikzpicture}[x=0.9cm,y=0.33cm]
-\draw[gray!40,very thin,xstep=0.5,ystep=1] (-2.5,-7) grid (2.5,1);
+\draw[gray!40,very thin,step={(0.5,1)}] (-2.5,-7) grid (2.5,1);
 \draw[->] (-2.6,0)--(2.8,0) node[right]{\small $x$};
 \draw[->] (0,-7.2)--(0,1.5) node[above]{\small $y$};
 \draw[very thick,domain=0.15:2.5,samples=60] plot (\x,{-1/\x});

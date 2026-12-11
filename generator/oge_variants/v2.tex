@@ -7,26 +7,26 @@
 \setlength{\parindent}{0pt}
 
 \begin{center}
-\begin{tikzpicture}[x=0.26cm,y=0.26cm,pt/.style={circle,draw,fill=white,inner sep=1pt,minimum size=12pt,font=\small\bfseries}]
+\begin{tikzpicture}[x=0.3cm,y=0.3cm,pt/.style={circle,draw,fill=white,inner sep=1pt,minimum size=12pt,font=\small\bfseries}]
   % дорожки
   \foreach \a/\b/\c/\d in {15/0/16/11, 4/8/26/9, 25/9/26/12, 4/9/5/10, 16/3/20/4, 8/3/15/4}
-     \fill[gray!45] (\a,\b) rectangle (\c,\d);
-  \draw[gray!55,very thin] (0,0) grid (30,20);
-  % объекты
-  \draw[very thick,fill=white] (11,11) rectangle (20,19);   % дом
-  \draw[very thick,fill=white] (20,1) rectangle (26,5);     % баня
-  \draw[very thick,fill=white] (2,1) rectangle (8,6);       % гараж
-  \draw[very thick] (23,12) rectangle (29,16);              % теплица
-  \foreach \yy in {13,14,15} \draw[thin] (23.4,\yy)--(28.6,\yy);
-  \draw[very thick] (1,10) rectangle (8,18);                % огород
-  \foreach \xx in {2,3.5,5,6.5} \draw[thin,dash pattern=on 2pt off 2pt] (\xx,10.6)--(\xx,17.4);
+     \fill[gray!40] (\a,\b) rectangle (\c,\d);
+  % огород: грядки
+  \foreach \xx in {2,3.5,5,6.5} \fill[gray!12] (\xx-0.4,10.5) rectangle (\xx+0.4,17.5);
+  % мелкая сетка поверх заливок
+  \draw[black!55,line width=0.45pt,step={(1,1)}] (0,0) grid (30,20);
+  % объекты — по линиям сетки
+  \draw[line width=1.3pt] (11,11) rectangle (20,19);   % дом
+  \draw[line width=1.3pt] (20,1) rectangle (26,5);     % баня
+  \draw[line width=1.3pt] (2,1) rectangle (8,6);       % гараж
+  \draw[line width=1.3pt] (23,12) rectangle (29,16);   % теплица
+  \draw[line width=1.3pt] (1,10) rectangle (8,18);     % огород
   \node[pt] at (26,14) {1}; \node[pt] at (5,3.5) {2}; \node[pt] at (4.5,14) {3};
   \node[pt] at (15.5,15) {4}; \node[pt] at (23,3) {5};
   % граница и ворота
-  \draw[line width=1.6pt] (14,0)--(0,0)--(0,20)--(30,20)--(30,0)--(17,0);
-  \draw[line width=1.6pt] (14,0)--(14,-0.6); \draw[line width=1.6pt] (17,0)--(17,-0.6);
-  \node[below,font=\small] at (15.5,-0.5) {ворота};
-  % масштаб
+  \draw[line width=1.8pt] (14,0)--(0,0)--(0,20)--(30,20)--(30,0)--(17,0);
+  \draw[line width=1.8pt] (14,0)--(14,-0.7); \draw[line width=1.8pt] (17,0)--(17,-0.7);
+  \node[below,font=\small] at (15.5,-0.6) {ворота};
   \draw[|-|] (27,-1.2)--(28,-1.2) node[right,font=\scriptsize] {1 м};
 \end{tikzpicture}
 \end{center}

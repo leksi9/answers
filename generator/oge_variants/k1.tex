@@ -35,7 +35,7 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
 \begin{tikzpicture}[x=0.5cm,y=0.22cm]
-\draw[gray!40,very thin,xstep=1,ystep=2] (-5,-8) grid (4,10);
+\draw[gray!40,very thin,step={(1,2)}] (-5,-8) grid (4,10);
 \draw[->] (-5.2,0)--(4.4,0) node[right]{\small $x$};
 \draw[->] (0,-8.2)--(0,10.5) node[above]{\small $y$};
 \draw[very thick,domain=-4.6:3.6,samples=60] plot (\x,{\x*\x+\x-6});

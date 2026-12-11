@@ -32,7 +32,7 @@ $t=20$ или $t=-6$ (не подходит).\quad\textbf{Ответ:} 20.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
 \begin{tikzpicture}[x=0.42cm,y=0.3cm]
-\draw[gray!40,very thin] (-6,-2) grid (3,8);
+\draw[gray!40,very thin,step={(1,1)}] (-6,-2) grid (3,8);
 \draw[->] (-6.2,0)--(3.4,0) node[right]{\small $x$};
 \draw[->] (0,-2.2)--(0,8.5) node[above]{\small $y$};
 \draw[very thick,domain=0:2.6,samples=40] plot (\x,{\x*\x-\x});

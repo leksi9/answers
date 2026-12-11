@@ -9,29 +9,32 @@
 \setlength{\parindent}{0pt}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.62]
-  % рис. 1: теплица в косоугольной проекции
+\begin{tikzpicture}[scale=0.82]
   \def\dx{4.2}\def\dy{1.6}
-  \draw[thick] (\dx-2,\dy) arc (180:0:2);
-  \draw[thick] (-2,0)--(2,0) arc (0:180:2);
-  \foreach \a in {180,150,...,0} \draw (\a:2)--($(\a:2)+(\dx,\dy)$);
+  % задняя дуга (видимая часть) и образующие
+  \draw[thick] ($(110.85:2)+(\dx,\dy)$) arc (110.85:0:2);
+  \draw[thick] (110.85:2)--($(110.85:2)+(\dx,\dy)$);
+  \draw[thin] (90:2)--($(90:2)+(\dx,\dy)$);
   \draw[thick] (2,0)--(2+\dx,\dy);
+  % передняя стенка
+  \draw[thick,fill=white] (-2,0)--(2,0) arc (0:180:2);
   \draw[thick] (-1.2,0)--(-1.2,1.6)--(1.2,1.6)--(1.2,0);
-  \node[below] at (-2,0){$A$};\node[below] at (-1.2,0){$E$};\node[below] at (1.2,0){$N$};\node[below] at (2,0){$D$};
-  \node[above left=-2pt] at (-1.2,1.6){$F$};\node[above right=-2pt] at (1.2,1.6){$K$};\node[right] at (2+\dx,\dy){$C$};
-  \node at (2.1,-1.3) {Рис. 1};
-  % рис. 2: вид сверху
-  \begin{scope}[xshift=10.5cm,yshift=-0.4cm,x=0.55cm,y=0.75cm]
-    \draw[thick] (0,0) rectangle (8,4);
-    \fill[pattern=crosshatch dots] (0,1) rectangle (8,1.5);
-    \fill[pattern=crosshatch dots] (0,2.5) rectangle (8,3);
-    \draw (0,1)--(8,1) (0,1.5)--(8,1.5) (0,2.5)--(8,2.5) (0,3)--(8,3);
-    \node[font=\scriptsize] at (4,0.5) {узкая грядка};\node[font=\scriptsize] at (4,2) {широкая грядка};\node[font=\scriptsize] at (4,3.5) {узкая грядка};
-    \draw[very thick] (0,0.8)--(0,3.2);
-    \node[left,font=\scriptsize,align=right] at (0,2) {вход};
-    \draw[->] (8.7,2.1)--(8.7,2.75);\draw[->] (8.7,3.4)--(8.7,3.05);\node[right,font=\scriptsize,align=left] at (8.8,2.9) {проход\\50 см};
-    \node at (4,-0.9) {Рис. 2};
-  \end{scope}
+  \foreach \p in {(-2,0),(-1.2,0),(1.2,0),(2,0),(-1.2,1.6),(1.2,1.6)} \fill \p circle (1.3pt);
+  \foreach \xx/\l in {-2/A,-1.2/E,1.2/N,2/D} \node[anchor=north,text height=1.6ex,text depth=0pt] at (\xx,-0.08){$\l$};
+  \node at (-1.72,1.95){$F$};\node at (1.55,2.08){$K$};\node[right] at (2+\dx,\dy){$C$};
+  \node at (1.6,-1.25) {Рис. 1};
+\end{tikzpicture}\hspace{12mm}%
+\begin{tikzpicture}[x=0.5cm,y=0.68cm]
+  \draw[thick] (0,0) rectangle (8,4);
+  \fill[pattern=crosshatch dots] (0,1) rectangle (8,1.5);
+  \fill[pattern=crosshatch dots] (0,2.5) rectangle (8,3);
+  \draw (0,1)--(8,1) (0,1.5)--(8,1.5) (0,2.5)--(8,2.5) (0,3)--(8,3);
+  \node[font=\scriptsize] at (4,0.5) {узкая грядка};\node[font=\scriptsize] at (4,2) {широкая грядка};\node[font=\scriptsize] at (4,3.5) {узкая грядка};
+  \draw[line width=2.5pt] (0,0.8)--(0,3.2);
+  \node[left,font=\scriptsize] at (-0.1,2) {вход};
+  \draw[<-] (8.15,2.75)--(9,2.75) node[right,font=\scriptsize,align=left] {проход\\50 см};
+  \draw[<-] (8.15,1.25)--(9,1.25) node[right,font=\scriptsize,align=left] {проход\\50 см};
+  \node at (4,-0.9) {Рис. 2};
 \end{tikzpicture}
 \end{center}
 

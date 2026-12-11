@@ -32,7 +32,7 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
 \begin{tikzpicture}[x=0.45cm,y=0.42cm]
-\draw[gray!40,very thin] (-4,-5) grid (6,4);
+\draw[gray!40,very thin,step={(1,1)}] (-4,-5) grid (6,4);
 \draw[->] (-4.2,0)--(6.4,0) node[right]{\small $x$};
 \draw[->] (0,-5.2)--(0,4.5) node[above]{\small $y$};
 \draw[very thick,domain=0:5.1,samples=40] plot (\x,{\x*\x-4*\x});
