@@ -10,6 +10,7 @@
     python tg/variants.py variant   # опубликовать следующий вариант
     python tg/variants.py answers   # опубликовать ответы к последнему варианту
 """
+import datetime as dt
 import json
 import os
 import re
@@ -51,8 +52,21 @@ def admin(text):
     tp.tg("sendMessage", {"chat_id": os.environ["TELEGRAM_ADMIN_ID"], "text": text})
 
 
+def today_msk():
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
+
+
+def recently(st, key, days=5):
+    """Защита от повтора: запасные и запоздавшие запуски не публикуют второй раз за неделю."""
+    last = st.get(key)
+    return bool(last) and (today_msk() - dt.date.fromisoformat(last)).days < days
+
+
 def post_variant():
     st = load()
+    if recently(st, "last_variant"):
+        print(f"Вариант уже опубликован {st['last_variant']} — пропускаю")
+        return
     all_v = variants()
     left = [n for n in all_v if n not in st["posted"]]
     if not left:
@@ -66,6 +80,7 @@ def post_variant():
     post["caption"] = post["caption"].replace("📎 PDF", "🗓 Ответы — в пятницу.\n\n📎 PDF", 1)
     tp.send_post(os.environ["TELEGRAM_CHANNEL_ID"], post)
     st["posted"].append(n)
+    st["last_variant"] = today_msk().isoformat()
     save(st)
     print(f"Опубликован вариант № {n}")
     if len(left) - 1 <= 1:
@@ -74,6 +89,9 @@ def post_variant():
 
 def post_answers():
     st = load()
+    if recently(st, "last_answers"):
+        print(f"Ответы уже опубликованы {st['last_answers']} — пропускаю")
+        return
     waiting = [n for n in st["posted"] if n not in st["answered"]]
     if not waiting:
         print("Нет вариантов, ждущих ответов")
@@ -91,6 +109,7 @@ def post_answers():
     tp.tg("sendDocument", {"chat_id": os.environ["TELEGRAM_CHANNEL_ID"], "caption": caption},
           {"document": (f"otvety-oge-variant-{n:02d}.pdf", path.read_bytes())})
     st["answered"].append(n)
+    st["last_answers"] = today_msk().isoformat()
     save(st)
     print(f"Опубликованы ответы к варианту № {n}")
 
