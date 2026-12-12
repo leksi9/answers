@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Работа и энергия — конспект</title>
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script src="node_modules/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: A4; margin: 17mm 15mm 15mm 15mm;
+  @top-center { content: "Канал в Telegram: t.me/oge_ege_konspekty"; font: 600 8.5pt Inter; color: #e36d19; }
+  @bottom-center { content: "Канал в Telegram: t.me/oge_ege_konspekty"; font: 600 8.5pt Inter; color: #e36d19; }
+  @bottom-left { content: "Работа и энергия · 9 класс"; font: 6.5pt Inter; color: #333; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 6.5pt Inter; color: #333; }
+}
+:root { --or:#e36d19; --ink:#1d2433; --mut:#5b6474; --line:#e3e6ec; --box:#eaedf7; --green:#17955a; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, sans-serif; color: var(--ink); font-size: 10.6pt; line-height: 1.5; margin: 0; }
+.katex { font-size: 1.04em; }
+b, strong { font-weight: 700; }
+.kick { color: var(--or); font-weight: 800; font-size: 9pt; letter-spacing: .6pt; }
+h1 { font-size: 30pt; font-weight: 800; margin: 2pt 0 4pt; letter-spacing: -.5pt; }
+.toc { font-size: 8.2pt; color: var(--mut); line-height: 1.55; padding-bottom: 8pt; border-bottom: 2.5px solid var(--or); margin-bottom: 11pt; }
+.intro { font-size: 11pt; margin-bottom: 6pt; }
+h2 { display: flex; align-items: center; gap: 9pt; font-size: 14.5pt; font-weight: 700; margin: 16pt 0 8pt; break-after: avoid; }
+h2 .n { flex: 0 0 22pt; height: 22pt; border-radius: 4pt; color: #fff; font-size: 11pt; display: flex; align-items: center; justify-content: center; }
+h2 .cl { margin-left: auto; font-size: 7.5pt; font-weight: 700; background: #efece6; color: #444; padding: 3pt 8pt; border-radius: 10pt; }
+.c1{background:#e36d19}.c2{background:#2f6fde}.c3{background:#17955a}.c4{background:#7c4ddb}.c5{background:#d33f6b}.c6{background:#0f8ea6}.c7{background:#c48a0a}.c8{background:#4a5568}
+p { margin: 0 0 6pt; }
+ul { margin: 2pt 0 7pt; padding-left: 15pt; } li { margin-bottom: 3pt; }
+.f { display: inline-block; background: var(--box); border-radius: 7pt; padding: 7pt 14pt; margin: 3pt 6pt 7pt 0; }
+.f .katex { font-size: 1.2em; }
+.f small { color: var(--mut); font-size: 8.5pt; margin-left: 6pt; }
+.row { display: flex; gap: 14pt; align-items: flex-start; }
+.row > .main { flex: 1; } .row > .fig { flex: 0 0 auto; text-align: center; }
+.figcap { font-size: 7.5pt; color: var(--mut); }
+.ex { border: 1px solid var(--line); border-radius: 7pt; padding: 8pt 12pt 9pt; margin: 6pt 0 9pt; break-inside: avoid; }
+.ex .lb { color: var(--green); font-weight: 800; font-size: 7.5pt; letter-spacing: .6pt; }
+.ex .q { font-weight: 700; margin: 1pt 0 3pt; }
+.ex ol { margin: 0 0 2pt; padding-left: 16pt; } .ex li { margin-bottom: 1pt; }
+.ex .ans { color: var(--green); font-weight: 700; }
+.warn { background: #fdf0e6; border-left: 4px solid var(--or); border-radius: 0 7pt 7pt 0; padding: 7pt 11pt; margin: 6pt 0 9pt; font-size: 10pt; break-inside: avoid; }
+.warn b:first-child { color: var(--or); }
+table.t { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; font-size: 10pt; break-inside: avoid; }
+table.t th { text-align: left; font-size: 7.5pt; letter-spacing: .6pt; color: var(--mut); font-weight: 700; padding: 5pt 8pt; border-bottom: 1.5px solid #c9ced8; }
+table.t td:first-child { white-space: nowrap; }
+table.t td { padding: 6pt 8pt; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.err { background: #fdecec; border-radius: 7pt; padding: 9pt 13pt 6pt; margin: 14pt 0; break-inside: avoid; }
+.err .lb { color: #c53030; font-weight: 800; font-size: 7.5pt; letter-spacing: .6pt; margin-bottom: 3pt; }
+.err li { font-size: 10pt; }
+.lvl { break-after: avoid; font-weight: 700; font-size: 10.5pt; margin: 11pt 0 4pt; }
+.lA{color:#17955a}.lB{color:#2f6fde}.lC{color:#7c4ddb}
+.task { display: flex; gap: 9pt; align-items: baseline; padding: 5pt 0; border-bottom: 1px solid var(--line); font-size: 10.2pt; break-inside: avoid; }
+.task .k { flex: 0 0 17pt; height: 17pt; border-radius: 3pt; color: #fff; font-weight: 700; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; transform: translateY(3pt); }
+.kA{background:#17955a}.kB{background:#2f6fde}.kC{background:#7c4ddb}
+.cheat { border: 2px solid var(--or); border-radius: 10pt; padding: 10pt 14pt 6pt; break-before: page; }
+.cheat h3 { font-size: 15pt; margin: 0 0 6pt; }
+.cheat td:first-child { white-space: normal; color: #333; width: 34%; font-size: 9.5pt; }
+.pb { break-before: page; }
+.avoid { break-inside: avoid; }
+svg text { font-family: Inter; }
+</style></head><body>
+
+<div class="kick">ФИЗИКА · 9 КЛАСС · ПЁРЫШКИН §25–27 · КОНСПЕКТ</div>
+<h1>Работа и энергия</h1>
+<div class="toc">1 Работа силы · 2 Работа силы тяжести и упругости · 3 Мощность · 4 Потенциальная энергия · 5 Кинетическая энергия · 6 Закон сохранения механической энергии · 7 Как решать задачи · 8 Энергия и импульс вместе · Ошибки · Задачи · Шпаргалка</div>
+
+<p class="intro"><b>Как устроен конспект.</b> Это последняя тема первой главы. Работа, мощность и энергия знакомы из 7 класса; в 9 классе к ним добавляются угол между силой и перемещением, энергия пружины и <b>закон сохранения энергии</b> — главный инструмент для задач. Одна идея связывает всё: <b>работа — это то, как энергия переходит от одного тела к другому или из одного вида в другой</b>. Везде $g = 10\ \text{м/с}^2$.</p>
+
+<!-- 1 -->
+<h2><span class="n c1">1</span>Работа силы<span class="cl">7 → 9 класс</span></h2>
+<div class="row"><div class="main">
+<p><b>Работа</b> постоянной силы при прямолинейном движении — произведение модулей силы, перемещения и косинуса угла между ними:</p>
+<div class="f">$A = F s \cos\alpha$</div>
+<div class="f">$1\ \text{Дж} = 1\ \text{Н}\cdot\text{м}$</div>
+<ul>
+<li>$\alpha$ — угол <b>между силой и перемещением</b>, а не между силой и горизонтом «вообще».</li>
+<li>Если сила направлена по движению ($\alpha = 0^\circ$), то просто $A = Fs$ — формула 7 класса.</li>
+<li>Работа — <b>скаляр</b>, но может быть отрицательной.</li>
+</ul>
+</div><div class="fig">
+<svg width="215" height="120" viewBox="0 0 215 120">
+<line x1="5" y1="95" x2="210" y2="95" stroke="#9aa3b2" stroke-width="1.5"/>
+<rect x="30" y="62" width="50" height="33" rx="3" fill="#f4efe6" stroke="#1d2433" stroke-width="1.5"/>
+<line x1="80" y1="70" x2="150" y2="28" stroke="#e36d19" stroke-width="2.5"/><polygon points="150,28 138,30 144,39" fill="#e36d19"/>
+<text x="152" y="26" font-size="12" fill="#e36d19" font-style="italic" font-weight="700">F</text>
+<line x1="55" y1="108" x2="185" y2="108" stroke="#2f6fde" stroke-width="2.5"/><polygon points="187,108 176,103 176,113" fill="#2f6fde"/>
+<text x="120" y="104" font-size="12" fill="#2f6fde" font-style="italic" font-weight="700">s</text>
+<line x1="80" y1="70" x2="135" y2="70" stroke="#9aa3b2" stroke-dasharray="3 3"/>
+<path d="M 108 70 A 28 28 0 0 0 104 56" fill="none" stroke="#1d2433"/>
+<text x="112" y="64" font-size="11" font-style="italic">α</text>
+</svg>
+<div class="figcap">угол между силой и перемещением</div>
+</div></div>
+
+<table class="t">
+<tr><th>УГОЛ</th><th>ЗНАК РАБОТЫ</th><th>ПРИМЕР</th></tr>
+<tr><td>$0^\circ \le \alpha < 90^\circ$</td><td>$A > 0$ — сила «помогает» движению</td><td>сила тяжести, когда санки едут с горы</td></tr>
+<tr><td>$\alpha = 90^\circ$</td><td>$A = 0$ — сила перпендикулярна движению</td><td>сила тяжести при движении по горизонтали; сила, удерживающая спутник на круговой орбите</td></tr>
+<tr><td>$90^\circ < \alpha \le 180^\circ$</td><td>$A < 0$ — сила «мешает»</td><td>сила трения ($\alpha = 180^\circ$); сила тяжести, когда санки тянут в гору</td></tr>
+</table>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Ящик тянут за верёвку с силой 50 Н, верёвка направлена под углом $60^\circ$ к горизонту. Какую работу совершит сила, если ящик переместился на 10 м?</div>
+<ol><li>Перемещение горизонтальное, угол между силой и перемещением $60^\circ$.</li>
+<li>$A = Fs\cos\alpha = 50 \cdot 10 \cdot \cos 60^\circ = 50 \cdot 10 \cdot 0{,}5 = 250\ \text{Дж}$.</li></ol>
+<span class="ans">Ответ: 250 Дж</span></div>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Груз массой 5 кг равномерно подняли на 3 м. Найдите работу силы тяжести.</div>
+<ol><li>$F_\text{т} = mg = 50\ \text{Н}$, направлена вниз, перемещение — вверх: $\alpha = 180^\circ$, $\cos\alpha = -1$.</li>
+<li>$A = 50 \cdot 3 \cdot (-1) = -150\ \text{Дж}$.</li></ol>
+<span class="ans">Ответ: −150 Дж (сила тяжести мешала подъёму)</span></div>
+
+<!-- 2 -->
+<h2><span class="n c2">2</span>Работа силы тяжести и силы упругости<span class="cl">9 класс</span></h2>
+<p><b>Сила тяжести.</b> Если тело опустилось с высоты $h_1$ на высоту $h_2$:</p>
+<div class="f">$A_\text{т} = mgh_1 - mgh_2$</div>
+<p>Работа силы тяжести <b>не зависит от формы траектории</b> — падало тело отвесно, катилось по наклонной или по дуге, важны только начальная и конечная высоты. По замкнутому пути (вернулось на ту же высоту) $A_\text{т} = 0$.</p>
+
+<div class="row"><div class="main">
+<p><b>Сила упругости.</b> Сила пружины $F = kx$ меняется с деформацией, поэтому формулу $A = Fs$ применить нельзя. Работа равна <b>площади под графиком</b> $F(x)$ — это треугольник (или трапеция):</p>
+<div class="f">$A_\text{упр} = \dfrac{kx_1^2}{2} - \dfrac{kx_2^2}{2}$</div>
+<p>$x_1$ и $x_2$ — начальная и конечная деформации. Работа силы упругости тоже не зависит от траектории.</p>
+<p>Силы, работа которых не зависит от траектории, называют <b>консервативными</b> (тяжести, упругости). <b>Сила трения — не консервативная</b>: её работа всегда отрицательна и тем больше по модулю, чем длиннее путь.</p>
+</div><div class="fig">
+<svg width="190" height="150" viewBox="0 0 190 150">
+<line x1="25" y1="125" x2="180" y2="125" stroke="#1d2433" stroke-width="1.2"/><polygon points="184,125 176,121 176,129" fill="#1d2433"/>
+<line x1="25" y1="125" x2="25" y2="10" stroke="#1d2433" stroke-width="1.2"/><polygon points="25,6 21,14 29,14" fill="#1d2433"/>
+<text x="172" y="140" font-size="11" font-style="italic">x</text><text x="5" y="16" font-size="11" font-style="italic">F</text>
+<polygon points="25,125 145,125 145,30" fill="#2f6fde" fill-opacity=".16"/>
+<line x1="25" y1="125" x2="160" y2="18" stroke="#2f6fde" stroke-width="2"/>
+<line x1="145" y1="125" x2="145" y2="30" stroke="#9aa3b2" stroke-dasharray="3 3"/>
+<line x1="25" y1="30" x2="145" y2="30" stroke="#9aa3b2" stroke-dasharray="3 3"/>
+<text x="140" y="140" font-size="10" font-style="italic">x</text>
+<text x="0" y="34" font-size="10" font-style="italic">kx</text>
+<text x="80" y="108" font-size="12" fill="#2f6fde" font-weight="700">A = kx²/2</text>
+</svg>
+<div class="figcap">работа = площадь треугольника<br>$\frac12 \cdot x \cdot kx$</div>
+</div></div>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Пружина жёсткостью 200 Н/м растянута на 2 см. Какую работу надо совершить, чтобы растянуть её до 4 см?</div>
+<ol><li>Переводим в СИ: $x_1 = 0{,}02$ м, $x_2 = 0{,}04$ м.</li>
+<li>$A = \dfrac{kx_2^2}{2} - \dfrac{kx_1^2}{2} = 100 \cdot (0{,}0016 - 0{,}0004) = 0{,}12\ \text{Дж}$.</li></ol>
+<span class="ans">Ответ: 0,12 Дж. Обратите внимание: растянуть ещё на 2 см втрое труднее, чем первые 2 см (0,04 Дж)</span></div>
+
+<!-- 3 -->
+<h2><span class="n c3">3</span>Мощность<span class="cl">7 → 9 класс</span></h2>
+<p><b>Мощность</b> показывает, как быстро совершается работа:</p>
+<div class="f">$N = \dfrac{A}{t}$</div>
+<div class="f">$N = Fv$ <small>при равномерном движении</small></div>
+<div class="f">$1\ \text{Вт} = 1\ \text{Дж/с}$</div>
+<p>Вторая формула получается из первой: $N = \dfrac{Fs}{t} = F\cdot\dfrac{s}{t} = Fv$. Её удобно применять, когда даны скорость и сила тяги (машина, кран).</p>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Кран поднимает груз массой 2 т на высоту 15 м за 30 с. Какую мощность он развивает?</div>
+<ol><li>$A = mgh = 2000 \cdot 10 \cdot 15 = 300\,000\ \text{Дж}$.</li>
+<li>$N = \dfrac{A}{t} = \dfrac{300\,000}{30} = 10\,000\ \text{Вт}$.</li></ol>
+<span class="ans">Ответ: 10 кВт</span></div>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Автомобиль едет равномерно со скоростью 72 км/ч, сила тяги двигателя 1500 Н. Найдите мощность.</div>
+<ol><li>$72\ \text{км/ч} = 20\ \text{м/с}$ (делим на 3,6).</li>
+<li>$N = Fv = 1500 \cdot 20 = 30\,000\ \text{Вт}$.</li></ol>
+<span class="ans">Ответ: 30 кВт</span></div>
+
+<!-- 4 -->
+<h2><span class="n c4">4</span>Потенциальная энергия<span class="cl">9 класс</span></h2>
+<p>Тело или система тел <b>обладает энергией</b>, если может совершить работу. <b>Потенциальная энергия</b> — энергия взаимодействия, она зависит от <b>взаимного положения</b> тел или частей тела.</p>
+<div class="f">$E_\text{п} = mgh$ <small>тело над Землёй</small></div>
+<div class="f">$E_\text{п} = \dfrac{kx^2}{2}$ <small>деформированная пружина</small></div>
+<div class="row"><div class="main">
+<ul>
+<li>Работа силы тяжести или упругости равна <b>изменению потенциальной энергии с минусом</b>: $A = -(E_{\text{п}2} - E_{\text{п}1}) = -\Delta E_\text{п}$. Тело падает — сила тяжести совершает положительную работу, $E_\text{п}$ убывает.</li>
+<li>Высоту $h$ отсчитывают от <b>нулевого уровня</b>, который выбирают сами (пол, стол, земля). Значение $E_\text{п}$ от выбора зависит, а <b>изменение</b> $E_\text{п}$ и работа — нет.</li>
+<li>$x$ — деформация (на сколько растянута или сжата пружина), а не её длина.</li>
+</ul>
+</div><div class="fig">
+<svg width="175" height="150" viewBox="0 0 175 150">
+<line x1="5" y1="140" x2="170" y2="140" stroke="#1d2433" stroke-width="1.5"/>
+<rect x="60" y="62" width="80" height="6" fill="#c9b79c"/><line x1="66" y1="68" x2="66" y2="140" stroke="#c9b79c" stroke-width="5"/><line x1="134" y1="68" x2="134" y2="140" stroke="#c9b79c" stroke-width="5"/>
+<rect x="90" y="36" width="22" height="26" rx="2" fill="#7c4ddb" fill-opacity=".85"/>
+<text x="117" y="52" font-size="10" font-weight="700" fill="#7c4ddb">m</text>
+<line x1="35" y1="140" x2="35" y2="50" stroke="#7c4ddb" stroke-width="1.5"/><polygon points="35,46 31,54 39,54" fill="#7c4ddb"/><polygon points="35,144 31,136 39,136" fill="#7c4ddb"/>
+<line x1="35" y1="49" x2="90" y2="49" stroke="#9aa3b2" stroke-dasharray="3 3"/>
+<text x="12" y="98" font-size="11" font-style="italic" fill="#7c4ddb">h</text>
+<text x="8" y="134" font-size="8" fill="#5b6474">нулевой уровень</text>
+</svg>
+<div class="figcap">высоту меряют от выбранного уровня<br>до центра тела</div>
+</div></div>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Книга массой 0,5 кг лежит на полке на высоте 2 м от пола. Стол высотой 0,8 м. Найдите $E_\text{п}$ книги относительно пола и относительно стола.</div>
+<ol><li>Относительно пола: $E_\text{п} = 0{,}5 \cdot 10 \cdot 2 = 10\ \text{Дж}$.</li>
+<li>Относительно стола: $h = 2 - 0{,}8 = 1{,}2$ м, $E_\text{п} = 0{,}5 \cdot 10 \cdot 1{,}2 = 6\ \text{Дж}$.</li></ol>
+<span class="ans">Ответ: 10 Дж и 6 Дж — разные числа, и это нормально</span></div>
+
+<!-- 5 -->
+<h2><span class="n c5">5</span>Кинетическая энергия<span class="cl">9 класс</span></h2>
+<p><b>Кинетическая энергия</b> — энергия движения. Её имеет любое движущееся тело: катящийся шар сжимает пружину, молоток забивает гвоздь, пуля пробивает доску.</p>
+<div class="f">$E_\text{к} = \dfrac{mv^2}{2}$</div>
+<ul>
+<li>Зависит от <b>квадрата</b> скорости: скорость выросла в 2 раза — энергия в 4 раза; в 3 раза — в 9 раз.</li>
+<li>$E_\text{к} \ge 0$ всегда. Направление скорости не важно (в отличие от импульса).</li>
+</ul>
+<p><b>Теорема о кинетической энергии</b>: работа <b>всех</b> сил, действующих на тело, равна изменению его кинетической энергии:</p>
+<div class="f">$A = E_{\text{к}2} - E_{\text{к}1} = \dfrac{mv_2^2}{2} - \dfrac{mv_1^2}{2}$</div>
+<p>$A > 0$ — тело разгоняется, $A < 0$ — тормозит. Так находят работу трения или сопротивления, не зная силы.</p>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Пуля массой 9 г пробила доску, её скорость уменьшилась с 600 до 200 м/с. Найдите работу силы сопротивления доски.</div>
+<ol><li>$m = 0{,}009$ кг. $A = \dfrac{m}{2}(v_2^2 - v_1^2) = 0{,}0045 \cdot (40\,000 - 360\,000)$.</li>
+<li>$A = 0{,}0045 \cdot (-320\,000) = -1440\ \text{Дж}$.</li></ol>
+<span class="ans">Ответ: −1440 Дж (минус — сила тормозила пулю)</span></div>
+
+<!-- 6 -->
+<h2><span class="n c6">6</span>Закон сохранения механической энергии<span class="cl">9 класс</span></h2>
+<p><b>Механическая энергия</b> — сумма кинетической и потенциальной: $E = E_\text{к} + E_\text{п}$.</p>
+<div class="row"><div class="main">
+<p><b>Закон сохранения:</b> в замкнутой системе, где действуют только силы тяжести и упругости (нет трения и сопротивления), механическая энергия <b>не меняется</b>:</p>
+<div class="f">$E_{\text{к}1} + E_{\text{п}1} = E_{\text{к}2} + E_{\text{п}2}$</div>
+<div class="f">$\dfrac{mv_1^2}{2} + mgh_1 = \dfrac{mv_2^2}{2} + mgh_2$</div>
+<p>Энергии переходят друг в друга: насколько уменьшилась $E_\text{п}$, настолько выросла $E_\text{к}$, и наоборот.</p>
+<p><b>Если есть трение</b>, механическая энергия уменьшается — переходит во внутреннюю (тела нагреваются):</p>
+<div class="f">$E_2 - E_1 = A_\text{тр}$ <small>$A_\text{тр} < 0$</small></div>
+</div><div class="fig">
+<svg width="190" height="215" viewBox="0 0 190 215">
+<line x1="5" y1="200" x2="80" y2="200" stroke="#1d2433" stroke-width="1.5"/>
+<circle cx="40" cy="22" r="8" fill="#0f8ea6"/><circle cx="40" cy="105" r="8" fill="#0f8ea6" fill-opacity=".6"/><circle cx="40" cy="189" r="8" fill="#0f8ea6" fill-opacity=".35"/>
+<line x1="40" y1="34" x2="40" y2="90" stroke="#9aa3b2" stroke-dasharray="3 3"/><line x1="40" y1="117" x2="40" y2="174" stroke="#9aa3b2" stroke-dasharray="3 3"/>
+<text x="54" y="26" font-size="9" fill="#5b6474">h, v=0</text>
+<text x="54" y="109" font-size="9" fill="#5b6474">h/2</text>
+<text x="54" y="193" font-size="9" fill="#5b6474">0</text>
+<!-- bars -->
+<g transform="translate(100,6)"><rect width="22" height="34" fill="#7c4ddb"/></g>
+<g transform="translate(100,89)"><rect width="22" height="17" fill="#7c4ddb"/><rect y="17" width="22" height="17" fill="#e36d19"/></g>
+<g transform="translate(100,172)"><rect width="22" height="34" fill="#e36d19"/></g>
+<rect x="136" y="82" width="10" height="10" fill="#7c4ddb"/><text x="150" y="91" font-size="10">Eп</text>
+<rect x="136" y="98" width="10" height="10" fill="#e36d19"/><text x="150" y="107" font-size="10">Eк</text>
+</svg>
+<div class="figcap">падение без сопротивления:<br>высота столбика не меняется</div>
+</div></div>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Яблоко массой 300 г падает с ветки высотой 5 м. Какой будет его кинетическая энергия на высоте 2 м? С какой скоростью оно упадёт на землю?</div>
+<ol><li>Вверху $v_1 = 0$, поэтому $E_{\text{к}2} = mgh_1 - mgh_2 = 0{,}3 \cdot 10 \cdot (5 - 2) = 9\ \text{Дж}$.</li>
+<li>У земли $h = 0$: $\dfrac{mv^2}{2} = mgh_1 \Rightarrow v = \sqrt{2gh_1} = \sqrt{2\cdot10\cdot5} = 10\ \text{м/с}$.</li></ol>
+<span class="ans">Ответ: 9 Дж; 10 м/с. Масса в формуле скорости сократилась</span></div>
+
+<div class="warn"><b>Две формулы, которые стоит запомнить.</b> Из закона сохранения для свободного падения и броска вверх: скорость после падения с высоты $h$ — $v = \sqrt{2gh}$; высота подъёма при броске вверх со скоростью $v$ — $h = \dfrac{v^2}{2g}$. От массы не зависят.</div>
+
+<!-- 7 -->
+<h2><span class="n c7">7</span>Как решать задачи на закон сохранения<span class="cl">9 класс</span></h2>
+<ol>
+<li><b>Выбрать два положения</b> тела: «было» (1) и «стало» (2). Обычно это начало движения и момент, о котором спрашивают.</li>
+<li><b>Выбрать нулевой уровень</b> — чаще всего самую нижнюю точку.</li>
+<li>Для каждого положения записать $E_\text{к}$ и $E_\text{п}$. Где тело <b>остановилось</b> (верхняя точка, сжатая пружина) — $E_\text{к} = 0$; где оно <b>на нулевом уровне</b> — $E_\text{п} = 0$.</li>
+<li>Есть трение — добавить работу трения: $E_2 = E_1 + A_\text{тр}$. Нет — приравнять $E_1 = E_2$.</li>
+<li>Сократить массу, если она есть во всех слагаемых, и выразить неизвестное.</li>
+</ol>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Мяч бросили вертикально вверх со скоростью 15 м/с. На какую высоту он поднимется?</div>
+<ol><li>1 — момент броска ($h = 0$), 2 — верхняя точка ($v = 0$).</li>
+<li>$\dfrac{mv^2}{2} = mgh \Rightarrow h = \dfrac{v^2}{2g} = \dfrac{225}{20} = 11{,}25$ м.</li></ol>
+<span class="ans">Ответ: 11,25 м</span></div>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Мяч бросили вниз с высоты 2 м со скоростью 6 м/с. На какую высоту он подскочит после удара о землю? Потерь энергии нет.</div>
+<ol><li>1 — момент броска: $E = \dfrac{mv_1^2}{2} + mgh_1$. 2 — высшая точка после отскока: $E = mgh_2$.</li>
+<li>$h_2 = h_1 + \dfrac{v_1^2}{2g} = 2 + \dfrac{36}{20} = 3{,}8$ м.</li></ol>
+<span class="ans">Ответ: 3,8 м — выше, чем бросили: начальная скорость добавила энергии</span></div>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Пружину детского пистолета жёсткостью 400 Н/м сжали на 5 см и выстрелили вверх шариком массой 10 г. На какую высоту он поднимется?</div>
+<ol><li>1 — пружина сжата, шарик покоится: $E = \dfrac{kx^2}{2} = \dfrac{400\cdot0{,}05^2}{2} = 0{,}5$ Дж.</li>
+<li>2 — верхняя точка: $E = mgh$. $h = \dfrac{0{,}5}{0{,}01\cdot10} = 5$ м.</li></ol>
+<span class="ans">Ответ: 5 м</span></div>
+
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Санки массой 10 кг съехали с горки высотой 5 м, у подножия их скорость 8 м/с. Какую работу совершила сила трения?</div>
+<ol><li>Вверху: $E_1 = mgh = 10\cdot10\cdot5 = 500$ Дж. Внизу: $E_2 = \dfrac{10\cdot 64}{2} = 320$ Дж.</li>
+<li>$A_\text{тр} = E_2 - E_1 = 320 - 500 = -180$ Дж.</li></ol>
+<span class="ans">Ответ: −180 Дж (180 Дж ушло в тепло)</span></div>
+
+<!-- 8 -->
+<h2><span class="n c8">8</span>Энергия и импульс вместе<span class="cl">9 класс</span></h2>
+<p>В главе два закона сохранения, и важно понимать, когда какой работает.</p>
+<table class="t">
+<tr><th></th><th>ИМПУЛЬС $\vec p = m\vec v$</th><th>ЭНЕРГИЯ $E_\text{к} + E_\text{п}$</th></tr>
+<tr><td><b>Величина</b></td><td>вектор, важно направление</td><td>скаляр, направление не важно</td></tr>
+<tr><td><b>Удар, взрыв, выстрел</b></td><td>сохраняется всегда (замкнутая система)</td><td>при <b>неупругом</b> ударе <b>не сохраняется</b> — часть уходит в тепло</td></tr>
+<tr><td><b>Полёт, падение, горка, пружина</b></td><td>не сохраняется (действует сила тяжести)</td><td>сохраняется, если нет трения</td></tr>
+</table>
+<div class="ex"><div class="lb">ПРИМЕР</div>
+<div class="q">Пластилиновый шарик массой 0,2 кг летит со скоростью 6 м/с и прилипает к покоящемуся шарику массой 0,1 кг. Найдите скорость после удара и сколько энергии перешло в тепло.</div>
+<ol><li>Импульс: $0{,}2\cdot6 = (0{,}2+0{,}1)v \Rightarrow v = \dfrac{1{,}2}{0{,}3} = 4$ м/с.</li>
+<li>Энергия до: $\dfrac{0{,}2\cdot36}{2} = 3{,}6$ Дж. После: $\dfrac{0{,}3\cdot16}{2} = 2{,}4$ Дж.</li>
+<li>В тепло: $3{,}6 - 2{,}4 = 1{,}2$ Дж.</li></ol>
+<span class="ans">Ответ: 4 м/с; 1,2 Дж. Скорость после неупругого удара — только через импульс!</span></div>
+
+<div class="err"><div class="lb">ТИПИЧНЫЕ ОШИБКИ</div>
+<ul>
+<li>Не переводят в СИ: граммы → кг, сантиметры → м, км/ч → м/с. Ошибка в 1000 или 3,6 раза.</li>
+<li>Берут угол между силой и горизонтом, когда тело движется не горизонтально. Нужен угол <b>между силой и перемещением</b>.</li>
+<li>Забывают квадрат: $\dfrac{mv}{2}$ вместо $\dfrac{mv^2}{2}$, $\dfrac{kx}{2}$ вместо $\dfrac{kx^2}{2}$.</li>
+<li>Подставляют в $\dfrac{kx^2}{2}$ длину пружины вместо её <b>деформации</b>.</li>
+<li>Теряют знак работы: работа трения и силы тяжести при подъёме <b>отрицательна</b>.</li>
+<li>Применяют закон сохранения энергии к неупругому удару. Скорость после слипания ищут <b>по импульсу</b>.</li>
+<li>Считают, что скорость в 2 раза больше — энергия в 2 раза больше. На самом деле в <b>4</b> раза.</li>
+<li>Не замечают начальную скорость: «бросили вниз со скоростью…» — значит, в начальной точке есть обе энергии: и потенциальная, и кинетическая.</li>
+</ul></div>
+
+<h2><span class="n c1">✎</span>Задачи для самостоятельного решения</h2>
+<p style="font-size:9.5pt;color:#5b6474">Везде $g = 10\ \text{м/с}^2$, сопротивлением воздуха пренебречь, если не сказано иное.</p>
+<div class="lvl lA">Уровень A — формулы</div>
+<div class="task"><span class="k kA">1</span><span>Какую работу совершает сила 40 Н, перемещая тело на 5 м в направлении действия силы?</span></div>
+<div class="task"><span class="k kA">2</span><span>Груз массой 20 кг подняли на 3 м. Чему равна работа силы тяжести?</span></div>
+<div class="task"><span class="k kA">3</span><span>Санки тянут с силой 80 Н под углом $30^\circ$ к горизонту на расстояние 50 м. Найдите работу. Принять $\cos 30^\circ \approx 0{,}87$.</span></div>
+<div class="task"><span class="k kA">4</span><span>Двигатель мощностью 2 кВт работал 5 минут. Какую работу он совершил?</span></div>
+<div class="task"><span class="k kA">5</span><span>Найдите потенциальную энергию тела массой 3 кг на высоте 4 м.</span></div>
+<div class="task"><span class="k kA">6</span><span>Найдите кинетическую энергию автомобиля массой 1 т, едущего со скоростью 72 км/ч.</span></div>
+<div class="task"><span class="k kA">7</span><span>Пружину жёсткостью 500 Н/м сжали на 4 см. Чему равна её потенциальная энергия?</span></div>
+<div class="task"><span class="k kA">8</span><span>Во сколько раз изменится кинетическая энергия тела, если его скорость уменьшить в 3 раза?</span></div>
+<div class="task"><span class="k kA">9</span><span>Спутник движется по круговой орбите. Какую работу совершает сила тяготения? Почему?</span></div>
+
+<div class="lvl lB">Уровень B — закон сохранения энергии</div>
+<div class="task"><span class="k kB">10</span><span>Камень падает с высоты 45 м. С какой скоростью он упадёт на землю?</span></div>
+<div class="task"><span class="k kB">11</span><span>Мяч бросили вертикально вверх со скоростью 12 м/с. На какую высоту он поднимется?</span></div>
+<div class="task"><span class="k kB">12</span><span>Тело падает с высоты 25 м. Какой будет его скорость на высоте 5 м?</span></div>
+<div class="task"><span class="k kB">13</span><span>Тело бросили вверх со скоростью 10 м/с. На какой высоте его кинетическая энергия равна потенциальной?</span></div>
+<div class="task"><span class="k kB">14</span><span>Шайба въезжает на гладкую ледяную горку со скоростью 6 м/с. На какую высоту она поднимется?</span></div>
+<div class="task"><span class="k kB">15</span><span>Пружину пистолета жёсткостью 200 Н/м сжали на 3 см. На какую высоту взлетит шарик массой 5 г при выстреле вверх?</span></div>
+<div class="task"><span class="k kB">16</span><span>Мяч бросили вниз с высоты 3 м со скоростью 4 м/с. На какую высоту он подскочит после удара без потерь энергии?</span></div>
+<div class="task"><span class="k kB">17</span><span>Мальчик утверждает, что съехал на санках с горки высотой 7,2 м и внизу имел скорость 15 м/с. Может ли это быть?</span></div>
+<div class="task"><span class="k kB">18</span><span>Кран мощностью 6 кВт равномерно поднимает груз массой 1,5 т. С какой скоростью движется груз?</span></div>
+
+<div class="lvl lC">Уровень C — трение, импульс и энергия вместе</div>
+<div class="task"><span class="k kC">19</span><span>Санки массой 5 кг съехали с горки высотой 4 м и внизу имели скорость 6 м/с. Какую работу совершила сила трения?</span></div>
+<div class="task"><span class="k kC">20</span><span>Пуля массой 10 г, летевшая со скоростью 500 м/с, пробила доску толщиной 5 см и вылетела со скоростью 300 м/с. Найдите среднюю силу сопротивления доски.</span></div>
+<div class="task"><span class="k kC">21</span><span>Брусок массой 2 кг скользит по горизонтальному столу со скоростью 4 м/с, коэффициент трения 0,2. Какой путь он пройдёт до остановки?</span></div>
+<div class="task"><span class="k kC">22</span><span>Пластилиновый шарик массой 0,1 кг, летящий со скоростью 5 м/с, прилипает к покоящемуся шарику массой 0,4 кг. Найдите скорость после удара и количество теплоты.</span></div>
+<div class="task"><span class="k kC">23</span><span>Два одинаковых пластилиновых шарика летят навстречу с одинаковыми скоростями и слипаются. Какова скорость после удара? Куда делась кинетическая энергия?</span></div>
+<div class="task"><span class="k kC">24</span><span>Пуля массой 10 г, летящая горизонтально со скоростью 400 м/с, застревает в ящике с песком массой 1,99 кг, подвешенном на нити. На какую высоту поднимется ящик?</span></div>
+<div class="task"><span class="k kC">25</span><span>Тело соскальзывает с гладкой горки высотой 2 м и дальше едет по горизонтальной поверхности с коэффициентом трения 0,25. Какой путь оно пройдёт до остановки?</span></div>
+
+<div class="cheat"><h3>Шпаргалка: всё главное на одной странице</h3>
+<table class="t">
+<tr><td>Работа силы</td><td>$A = Fs\cos\alpha$; $\alpha$ — между силой и перемещением; $[A] = \text{Дж}$</td></tr>
+<tr><td>Знак работы</td><td>$\alpha < 90^\circ$ — $A > 0$; $\alpha = 90^\circ$ — $A = 0$; $\alpha > 90^\circ$ — $A < 0$</td></tr>
+<tr><td>Работа силы тяжести</td><td>$A = mgh_1 - mgh_2$ — не зависит от траектории</td></tr>
+<tr><td>Работа силы упругости</td><td>$A = \dfrac{kx_1^2}{2} - \dfrac{kx_2^2}{2}$ — площадь под графиком $F(x)$</td></tr>
+<tr><td>Мощность</td><td>$N = \dfrac{A}{t} = Fv$; $[N] = \text{Вт} = \text{Дж/с}$</td></tr>
+<tr><td>Потенциальная энергия</td><td>$E_\text{п} = mgh$ (от нулевого уровня); $E_\text{п} = \dfrac{kx^2}{2}$ ($x$ — деформация)</td></tr>
+<tr><td>Связь с работой</td><td>$A_\text{т,упр} = -\Delta E_\text{п}$</td></tr>
+<tr><td>Кинетическая энергия</td><td>$E_\text{к} = \dfrac{mv^2}{2}$; $v$ в 2 раза — $E_\text{к}$ в 4 раза</td></tr>
+<tr><td>Теорема о $E_\text{к}$</td><td>$A_\text{всех сил} = E_{\text{к}2} - E_{\text{к}1}$</td></tr>
+<tr><td>Механическая энергия</td><td>$E = E_\text{к} + E_\text{п}$</td></tr>
+<tr><td>Закон сохранения</td><td>$\dfrac{mv_1^2}{2} + mgh_1 = \dfrac{mv_2^2}{2} + mgh_2$ — без трения</td></tr>
+<tr><td>С трением</td><td>$E_2 = E_1 + A_\text{тр}$, $A_\text{тр} < 0$ — энергия уходит в тепло</td></tr>
+<tr><td>Готовые формулы</td><td>$v = \sqrt{2gh}$ — после падения; $h = \dfrac{v^2}{2g}$ — высота подъёма</td></tr>
+<tr><td>Неупругий удар</td><td>скорость — по импульсу; энергия не сохраняется, $Q = E_\text{до} - E_\text{после}$</td></tr>
+<tr><td>Единицы</td><td>г → кг (÷1000), см → м (÷100), км/ч → м/с (÷3,6), кВт → Вт (×1000), мин → с (×60)</td></tr>
+</table></div>
+
+<script>
+renderMathInElement(document.body, {delimiters:[{left:"$",right:"$",display:false}], throwOnError:false});
+document.body.setAttribute("data-ready","1");
+</script>
+</body></html>
