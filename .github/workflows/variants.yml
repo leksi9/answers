@@ -1,16 +1,11 @@
 name: Telegram — варианты ОГЭ
 
 # Суббота ~10:00 МСК — новый вариант, пятница ~10:00 МСК — ответы к нему.
-# Запуск ставим на 9:50: GitHub часто стартует расписание позже, а иногда пропускает.
-# Поэтому есть запасные запуски в 10:37 и 12:37 — скрипт не публикует повторно (см. recently()).
+# Запускает cron-job.org: сб 9:50 — variant, пт 9:50 — answers.
+# Расписание GitHub убрано: 12.12 оно сработало с опозданием на 14 часов и выложило ответы в воскресенье.
+# Вариант публикуется только в субботу, ответы — только в пятницу (по Москве), иначе запуск ничего не делает.
+# Выложить в другой день — Run workflow с галочкой force.
 on:
-  schedule:
-    - cron: "49 6 * * 6"   # сб 9:50 МСК — вариант
-    - cron: "37 7 * * 6"   # сб 10:37 — запасной
-    - cron: "37 9 * * 6"   # сб 12:37 — запасной
-    - cron: "50 6 * * 5"   # пт 9:50 МСК — ответы
-    - cron: "37 7 * * 5"   # пт 10:37 — запасной
-    - cron: "37 9 * * 5"   # пт 12:37 — запасной
   workflow_dispatch:
     inputs:
       mode:
@@ -18,6 +13,10 @@ on:
         type: choice
         options: [variant, answers]
         default: variant
+      force:
+        description: "Опубликовать, даже если сегодня не тот день"
+        type: boolean
+        default: false
 
 concurrency:
   group: variants
@@ -41,9 +40,12 @@ jobs:
       - run: pip install pypdfium2 pillow
       - name: Публикация
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MODE="${{ inputs.mode }}";
-          elif [ "$(TZ=Europe/Moscow date +%u)" = "6" ]; then MODE=variant;
-          else MODE=answers; fi
+          MODE="${{ inputs.mode }}"
+          DOW=$(TZ=Europe/Moscow date +%u)
+          if [ "${{ inputs.force }}" != "true" ]; then
+            if [ "$MODE" = "variant" ] && [ "$DOW" != "6" ]; then echo "Вариант — только по субботам, сегодня день $DOW. Пропускаю."; exit 0; fi
+            if [ "$MODE" = "answers" ] && [ "$DOW" != "5" ]; then echo "Ответы — только по пятницам, сегодня день $DOW. Пропускаю."; exit 0; fi
+          fi
           python tg/variants.py "$MODE"
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
