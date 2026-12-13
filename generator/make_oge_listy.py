@@ -205,6 +205,9 @@ h1{font-size:28pt;margin:6px 0 8px}
 .anst td,.anst th{text-align:center;padding:6px 8px}
 .anst td:first-child{text-align:left;font-weight:700}
 .brk{break-before:page}
+.sq2{display:inline-flex;align-items:stretch;vertical-align:-.14em;margin:0 .04em 0 .06em;white-space:nowrap}
+.sq2>svg{width:.6em;flex:none;overflow:visible;display:block}
+.sq2>span{border-top:1.35px solid currentColor;padding:.1em .1em 0 .04em;line-height:1.08}
 .note2{color:#6b7390;font-size:9.5pt;margin-top:6px}
 '''
 
@@ -220,7 +223,7 @@ A(f'<p class="lead">{T("В этом сюжете 8 типов вопросов. 
 A('<div class="facts">'
   f'<div class="fact"><div class="n" style="color:{ORANGE}">1</div>{T("Площадь листа А0 равна <b>1 м²</b>. Каждый следующий формат — <b>половина</b> предыдущего: А1 — ½ м², А2 — ¼ м² и так далее.")}</div>'
   f'<div class="fact"><div class="n" style="color:{BLUE}">2</div>{T("Лист режут пополам поперёк длинной стороны. Поэтому <b>длина нового листа = ширина старого</b>, а <b>ширина нового = половина длины старого</b>.")}</div>'
-  f'<div class="fact"><div class="n" style="color:{GREEN}">3</div>{T("Все форматы подобны: большая сторона больше меньшей примерно в <b>1,41 раза</b> ($\\sqrt{2}$). При переходе на соседний формат все размеры меняются в $\\sqrt{2}$ раз.")}</div>'
+  f'<div class="fact"><div class="n" style="color:{GREEN}">3</div>{T("Все форматы подобны: большая сторона больше меньшей примерно в <b>1,41 раза</b> $(\\sqrt{2})$. При переходе на соседний формат все размеры меняются в $\\sqrt{2}$ раз.")}</div>'
   f'<div class="fact"><div class="n" style="color:{PURPLE}">!</div>{T("<b>Больше номер — меньше лист.</b> А4 меньше А3, А3 меньше А2.<br>Из одного листа получается: следующего формата — 2 листа, через один — 4, через два — 8, через три — 16.")}</div>'
   '</div>')
 A(f'<div class="row2"><div>{size_table()}<p class="note2">{T("Размеры даны с точностью до миллиметра. Наизусть учить не нужно: в задании всегда есть таблица с четырьмя форматами, остальные получаются по факту 2.")}</p></div>'
@@ -363,7 +366,11 @@ A('<table class="anst"><tr><th>Задание</th><th>1</th><th>2</th><th>3</th>
   '<tr><td>Ответ</td><td>2413</td><td>16</td><td>150</td><td>625</td><td>28</td></tr></table>')
 A(f'<p class="note2">{T("Задание 3: ширина А5 = длина А4 : 2 = 297 : 2 = 148,5 → 150. Задание 5: А2 больше А4 на два формата — шрифт в 2 раза больше: 28.")}</p></section>')
 
-BODY = ''.join(S)
+RAD = ('<span class="sq2"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true">'
+       '<path d="M0.6 11.6 L3 10.2 L5.7 19.3 L10 0.75" fill="none" stroke="currentColor" stroke-width="1.35" '
+       'stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span>')
+BODY = ''.join(S).replace('<span class="sq">√<span>', RAD)
+assert '<span class="sq">' not in BODY
 
 
 def render(out_pdf):
