@@ -91,19 +91,58 @@ def greenhouse():
 
 
 def tire():
-    """Колесо: диск D и две боковины H."""
-    cx, cy, R, r = 80, 82, 70, 44
-    o = [f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#3a3f55"/>',
-         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#dfe3ee" stroke="{INK}" stroke-width="1.2"/>',
-         f'<circle cx="{cx}" cy="{cy}" r="9" fill="#b9bfd0"/>']
-    x = cx + R + 16
-    o.append(f'<line x1="{x}" y1="{cy-R}" x2="{x}" y2="{cy+R}" stroke="{INK}" stroke-width="1.2"/>')
+    """Колесо: протектор, литой диск, размеры H, D диска и D колеса."""
+    import math
+    cx, cy, R, r = 112, 96, 80, 50
+    o = ['<defs>'
+         f'<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+         f'<path d="M0 0 L8 4 L0 8 z" fill="context-stroke"/></marker>'
+         '<radialGradient id="rim" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#f4f6fa"/>'
+         '<stop offset="1" stop-color="#c3c9d8"/></radialGradient></defs>']
+    # шина и протектор
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#2a2e3b"/>')
+    for k in range(48):
+        a = math.radians(k * 7.5)
+        x1, y1 = cx + (R - 7) * math.cos(a), cy + (R - 7) * math.sin(a)
+        x2, y2 = cx + R * math.cos(a), cy + R * math.sin(a)
+        o.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#454b5e" stroke-width="2.2"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R-9}" fill="none" stroke="#3b4152" stroke-width="1.2"/>')
+    # диск
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#rim)" stroke="#8d94a8" stroke-width="2.5"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{r-6}" fill="none" stroke="#a9b0c2" stroke-width="1"/>')
+    for k in range(5):
+        a = math.radians(-90 + k * 72)
+        pts = []
+        for da, rr in ((-0.33, 12), (-0.13, r - 7), (0.13, r - 7), (0.33, 12)):
+            pts.append(f'{cx + rr*math.cos(a+da):.1f},{cy + rr*math.sin(a+da):.1f}')
+        o.append(f'<polygon points="{" ".join(pts)}" fill="#dfe3ec" stroke="#9aa1b5" stroke-width="1" stroke-linejoin="round"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="12" fill="#b4bacb" stroke="#8d94a8" stroke-width="1"/>')
+    for k in range(5):
+        a = math.radians(-90 + 36 + k * 72)
+        o.append(f'<circle cx="{cx+7*math.cos(a):.1f}" cy="{cy+7*math.sin(a):.1f}" r="1.6" fill="#6f7689"/>')
+    # выносные линии
+    xr = cx + R + 22
     for yy in (cy - R, cy - r, cy + r, cy + R):
-        o.append(f'<line x1="{cx}" y1="{yy}" x2="{x+5}" y2="{yy}" stroke="{INK}" stroke-width=".6" stroke-dasharray="3 2"/>')
-    o.append(f'<text x="{x+6}" y="{cy-(R+r)/2+4}" style="font-size:10px;font-weight:700" fill="{ORANGE}">H</text>')
-    o.append(f'<text x="{x+6}" y="{cy+4}" style="font-size:10px;font-weight:700" fill="{BLUE}">D диска</text>')
-    o.append(f'<text x="{x+6}" y="{cy+(R+r)/2+4}" style="font-size:10px;font-weight:700" fill="{ORANGE}">H</text>')
-    return svg(x + 58, 2*cy, ''.join(o))
+        o.append(f'<line x1="{cx}" y1="{yy}" x2="{xr+5}" y2="{yy}" stroke="#8d94a8" stroke-width=".7" stroke-dasharray="3 2"/>')
+    xl = cx - R - 22
+    for yy in (cy - R, cy + R):
+        o.append(f'<line x1="{xl-5}" y1="{yy}" x2="{cx}" y2="{yy}" stroke="#8d94a8" stroke-width=".7" stroke-dasharray="3 2"/>')
+    # размеры
+    def dim(x, y1, y2, col):
+        return (f'<line x1="{x}" y1="{y1+1}" x2="{x}" y2="{y2-1}" stroke="{col}" stroke-width="1.5" '
+                f'marker-start="url(#ar)" marker-end="url(#ar)"/>')
+    o.append(dim(xr, cy - R, cy - r, ORANGE))
+    o.append(dim(xr, cy - r, cy + r, BLUE))
+    o.append(dim(xr, cy + r, cy + R, ORANGE))
+    o.append(dim(xl, cy - R, cy + R, INK))
+    o.append(f'<text x="{xr+8}" y="{cy-(R+r)/2+4}" style="font-size:11px;font-weight:700" fill="{ORANGE}">H</text>')
+    o.append(f'<text x="{xr+8}" y="{cy-3}" style="font-size:10px;font-weight:700" fill="{BLUE}">D диска</text>')
+    o.append(f'<text x="{xr+8}" y="{cy+10}" style="font-size:8.5px" fill="{BLUE}">(R16 → 16″)</text>')
+    o.append(f'<text x="{xr+8}" y="{cy+(R+r)/2+4}" style="font-size:11px;font-weight:700" fill="{ORANGE}">H</text>')
+    o.append(f'<text x="{xl-6}" y="{cy-3}" style="font-size:10px;font-weight:700;text-anchor:end" fill="{INK}">D колеса</text>')
+    o.append(f'<text x="{xl-6}" y="{cy+10}" style="font-size:8.5px;text-anchor:end" fill="{INK}">= D + 2H</text>')
+    return svg(cx + R + 92 + 6, 2 * cy, ''.join(o)).replace('<svg ', '<svg style="margin-left:-38px" ', 1) if False else \
+        f'<svg viewBox="{xl-62} 0 {xr+80-(xl-62)} {2*cy}" width="{xr+80-(xl-62)}" height="{2*cy}" xmlns="http://www.w3.org/2000/svg">' + ''.join(o) + '</svg>'
 
 
 def paper():
@@ -176,6 +215,8 @@ EXTRA = '''
 .anst td,.anst th{text-align:center}
 .center{text-align:center}
 .pb{break-before:page}
+h2{break-before:page}
+h2#s1{break-before:auto}
 '''
 
 S = []
@@ -318,7 +359,6 @@ A(ERR('В задании 1 цифры записывают в порядке н�
       title='Типичные ошибки'))
 
 # ---------------------------------------------------------------- 9 тренировка
-A('<div class="pb"></div>')
 A(H('Тренировка'))
 A(P('Два сюжета в формате ОГЭ, по 5 заданий. Ответы — на последней странице.'))
 A('<div class="story"><span class="kind">Сюжет 1</span><b>Квартира</b>'
@@ -343,7 +383,7 @@ A(TASK(5, T('Семья выбирает домашний интернет на 
 A('</div>')
 
 sizes = [['15', '195/65, 205/60'], ['16', '205/55, 215/55'], ['17', '215/50, 225/45']]
-A('<div class="story"><span class="kind">Сюжет 2</span><b>Шины</b>'
+A('<div class="story pb"><span class="kind">Сюжет 2</span><b>Шины</b>'
   + P('Маркировка шины 205/55&nbsp;R16 означает: ширина шины 205 мм, высота боковины составляет 55% ширины, '
       'диаметр диска 16 дюймов (1 дюйм = 25,4 мм). Диаметр колеса складывается из диаметра диска и удвоенной высоты боковины.')
   + P('Завод установил на автомобиль шины 205/55&nbsp;R16. Допустимые размеры шин указаны в таблице.')
