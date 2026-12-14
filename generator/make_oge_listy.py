@@ -147,7 +147,7 @@ def TYPE(title, ask, idea, ex_q, ex_steps, ex_ans, tries, fig=None, after='', co
     else:
         o.append(idea_html)
     st = ''.join(f'<li>{T(s)}</li>' for s in ex_steps)
-    if '<table' in ex_q and len(ex_q.split('<tr>')) > 3:
+    if '<table' in ex_q and len(ex_q.split('<tr>')) > 3 and ' ht"' not in ex_q:
         qt, tb = ex_q.split('<table', 1)
         body = (f'<div class="q">{T(qt)}</div><div class="exrow2"><div><table{tb}</div>'
                 f'<div><ol>{st}</ol><div class="ans">Ответ: {T(ex_ans)}</div></div></div>')
