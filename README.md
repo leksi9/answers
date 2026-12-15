@@ -29,6 +29,8 @@
 
 | Тема | Класс | Ответы |
 |---|---|---|
+| Кинематика и силы (Пёрышкин, глава 1) | 9 | [konspekt-fizika-kinematika-sily.pdf](otvety/konspekty/konspekt-fizika-kinematika-sily.pdf) |
+| Пробная контрольная «Движение и силы», 2 варианта | 9 | [kr-fizika-dvizhenie-sily.pdf](otvety/kontrolnye/kr-fizika-dvizhenie-sily.pdf) |
 | Работа и энергия (Пёрышкин §25–27) | 9 | [konspekt-fizika-rabota-energiya.pdf](otvety/konspekty/konspekt-fizika-rabota-energiya.pdf) |
 
 ## Домашние задания
@@ -71,7 +73,7 @@ poppler (`pdftoppm`, `pdfinfo`) и шрифты Inter и Latin Modern Roman.
 - `make_podobie.py` — конспект «Подобие» и ответы, `make_hw_podobie.py` — ДЗ и ответы (чертежи в `sim_figs.py`), `check_podobie.py` — проверка ответов
 - `make_sin_cos.py` — конспект «Теоремы синусов и косинусов» и ответы, `make_hw_sin_cos.py` — ДЗ и ответы (чертежи в `sc_figs.py`), `check_sin_cos.py` — проверка ответов
 - `oge_variants/` — варианты ОГЭ по математике (LaTeX, нужен XeLaTeX и шрифт Liberation Serif): `python3 build.py [номера]` собирает варианты и ключи в `out/`; `check_variant1.py`, `check_variants2_5.py` — проверка всех ответов (нужен sympy)
-- `fizika/` — конспект по физике «Работа и энергия» и ответы (HTML + KaTeX, `render.py`), `check_fizika_energiya.py` — проверка ответов
+- `fizika/` — физика, 9 класс (HTML + KaTeX, `render.py`): «Работа и энергия», «Кинематика и силы» и пробная контрольная «Движение и силы» с ответами; `check_fizika_*.py` — проверка ответов
 - `build_site.py` — сборка сайта в папку `site/` для репозитория `studying`
 
 Скрипты пишут результат в свою же папку и ждут там же исходные PNG/PDF.

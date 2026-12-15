@@ -1,13 +1,13 @@
-# Физика — исходники конспектов
+# Физика, 9 класс — исходники
 
-Конспект «Работа и энергия» (9 класс, Пёрышкин §25–27) и ответы к нему.
-Вёрстка — HTML + KaTeX, PDF печатает Chrome через Playwright.
+Вёрстка — HTML + KaTeX, PDF печатает Chrome через Playwright. Сначала `npm i katex@0.16` в этой папке.
 
-```
-npm i katex@0.16
-python3 render.py "$PWD/konspekt.html" "$PWD/konspekt-fizika-rabota-energiya.pdf"
-python3 render.py "$PWD/otvety.html"   "$PWD/otvety-fizika-rabota-energiya.pdf"
-python3 check_fizika_energiya.py   # численная проверка всех ответов
-```
+| Материал | Как собрать | Проверка |
+|---|---|---|
+| Конспект «Работа и энергия» + ответы | `python3 render.py "$PWD/konspekt.html" out.pdf`, `python3 render.py "$PWD/otvety.html" out.pdf` | `check_fizika_energiya.py` |
+| Конспект «Кинематика и силы» | `python3 assemble.py kin_body.html kinematika.html "Кинематика и силы — конспект" "Кинематика и силы · 9 класс"`, затем `render.py` | `check_fizika_kinematika.py` |
+| Пробная контрольная «Движение и силы» | `python3 assemble.py kr_body.html kr.html "Движение и силы — пробная контрольная" "Пробная контрольная · движение и силы · 9 класс"`, затем `render.py` | там же |
+| Ответы к «Кинематике» и к контрольной | `python3 make_otvety_kinematika.py` | там же |
 
-Конспект кладётся в `studying/docs/`, ответы — в `otvety/konspekty/`.
+`konspekt.html` — общий стиль: `assemble.py` берёт из него шапку и подставляет тело нового конспекта.
+Конспекты и контрольные кладутся в `studying/docs/`, ответы — в `otvety/konspekty/` и `otvety/kontrolnye/`.
