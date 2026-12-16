@@ -14,7 +14,9 @@ from make_oge_1_5 import tire as _tire
 
 def tire():
     # в этом файле диаметр диска обозначен d
-    return _tire().replace('>D диска<', '>d диска<').replace('>= D + 2H<', '>= d + 2H<')
+    t = _tire().replace('>D диска<', '>d диска<').replace('>= D + 2H<', '>= d + 2H<')
+    # цвета как в маркировке: H — синий, d — фиолетовый
+    return t.replace(BLUE, '#__D__').replace(ORANGE, BLUE).replace('#__D__', PURPLE)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'oge-01-05-shiny.pdf'
 L.TYPE_NO[0] = 0
@@ -34,22 +36,54 @@ def marking():
 
 
 def profile():
-    """Разрез шины: ширина B и высота боковины H над диском."""
-    x0, y0, B, Hh = 60, 34, 150, 92
-    o = [f'<rect x="{x0-30}" y="{y0+Hh}" width="{B+60}" height="16" fill="#c3c9d8" stroke="#8d94a8"/>',
-         f'<text x="{x0+B/2}" y="{y0+Hh+12}" style="font-size:10px;font-weight:700;text-anchor:middle" fill="{INK}">диск</text>',
-         f'<path d="M{x0} {y0+Hh} V{y0+18} Q{x0} {y0} {x0+18} {y0} H{x0+B-18} Q{x0+B} {y0} {x0+B} {y0+18} V{y0+Hh}" '
-         f'fill="#3a3f55" stroke="#2a2e3b" stroke-width="2"/>',
-         f'<path d="M{x0+14} {y0+Hh} V{y0+26} Q{x0+14} {y0+14} {x0+26} {y0+14} H{x0+B-26} Q{x0+B-14} {y0+14} {x0+B-14} {y0+26} V{y0+Hh}" '
-         f'fill="#f6f5f0" stroke="#2a2e3b" stroke-width="1"/>',
-         '<defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-         '<path d="M0 0 L8 4 L0 8 z" fill="context-stroke"/></marker></defs>',
-         f'<line x1="{x0+1}" y1="{y0-14}" x2="{x0+B-1}" y2="{y0-14}" stroke="{ORANGE}" stroke-width="1.6" marker-start="url(#ar2)" marker-end="url(#ar2)"/>',
-         f'<text x="{x0+B/2}" y="{y0-20}" style="font-size:13px;font-weight:800;text-anchor:middle" fill="{ORANGE}">B</text>',
-         f'<line x1="{x0+B+16}" y1="{y0+1}" x2="{x0+B+16}" y2="{y0+Hh-1}" stroke="{BLUE}" stroke-width="1.6" marker-start="url(#ar2)" marker-end="url(#ar2)"/>',
-         f'<text x="{x0+B+24}" y="{y0+Hh/2+5}" style="font-size:13px;font-weight:800" fill="{BLUE}">H</text>',
-         f'<line x1="{x0+B}" y1="{y0}" x2="{x0+B+22}" y2="{y0}" stroke="#8d94a8" stroke-width=".7" stroke-dasharray="3 2"/>']
-    return svg(x0 + B + 60, y0 + Hh + 22, ''.join(o))
+    """Разрез колеса вертикальной плоскостью через ось: сверху и снизу — срезы шины на диске.
+    Видно ширину шины B, высоту боковины H, диаметр диска d и диаметр колеса D."""
+    cx, B, Hh, d = 120, 84, 46, 118          # центр по x, ширина шины, боковина, диаметр диска (px)
+    top = 30                                  # верх колеса
+    x0, x1 = cx - B / 2, cx + B / 2
+    yt0, yt1 = top, top + Hh                  # верхний срез шины
+    yr0, yr1 = yt1, yt1 + d                   # диск
+    yb0, yb1 = yr1, yr1 + Hh                  # нижний срез шины
+    cy = (yr0 + yr1) / 2
+    r = 16
+    o = ['<defs><marker id="ar3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+         '<path d="M0 0 L8 4 L0 8 z" fill="context-stroke"/></marker>'
+         '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+         '<line x1="0" y1="0" x2="0" y2="6" stroke="#8d94a8" stroke-width="1.2"/></pattern></defs>']
+    # диск (в разрезе) и ось
+    o.append(f'<rect x="{x0+8}" y="{yr0}" width="{B-16}" height="{d}" fill="url(#hatch)" stroke="#6f7689" stroke-width="1.4"/>')
+    o.append(f'<rect x="{x0-10}" y="{cy-7}" width="{B+20}" height="14" fill="#b4bacb" stroke="#6f7689" stroke-width="1"/>')
+    o.append(f'<line x1="{x0-34}" y1="{cy}" x2="{x1+34}" y2="{cy}" stroke="{INK}" stroke-width=".8" stroke-dasharray="8 3 2 3"/>')
+    o.append(f'<text x="{x0-38}" y="{cy+4}" style="font-size:10px;text-anchor:end" fill="#6f7689">ось</text>')
+    # срезы шины: скруглены снаружи, плоские со стороны диска
+    o.append(f'<path d="M{x0} {yt1} V{yt0+r} Q{x0} {yt0} {x0+r} {yt0} H{x1-r} Q{x1} {yt0} {x1} {yt0+r} V{yt1} Z" fill="#2f3342"/>')
+    o.append(f'<path d="M{x0} {yb0} V{yb1-r} Q{x0} {yb1} {x0+r} {yb1} H{x1-r} Q{x1} {yb1} {x1} {yb1-r} V{yb0} Z" fill="#2f3342"/>')
+    for k in range(1, 6):
+        xx = x0 + B * k / 6
+        o.append(f'<line x1="{xx:.1f}" y1="{yt0}" x2="{xx:.1f}" y2="{yt0+6}" stroke="#555b70" stroke-width="2"/>'
+                 f'<line x1="{xx:.1f}" y1="{yb1}" x2="{xx:.1f}" y2="{yb1-6}" stroke="#555b70" stroke-width="2"/>')
+    o.append(f'<text x="{cx}" y="{yt0+Hh/2+5}" style="font-size:10.5px;font-weight:700;text-anchor:middle" fill="#fff">шина</text>')
+    o.append(f'<text x="{cx}" y="{yr0+28}" style="font-size:10.5px;font-weight:800;text-anchor:middle" fill="{INK}">диск</text>')
+    # выносные линии
+    for yy in (yt0, yt1, yb0, yb1):
+        o.append(f'<line x1="{x1}" y1="{yy}" x2="{x1+96}" y2="{yy}" stroke="#9aa0b8" stroke-width=".7" stroke-dasharray="3 2"/>')
+    def dim(x, y1, y2, col):
+        return (f'<line x1="{x}" y1="{y1+1}" x2="{x}" y2="{y2-1}" stroke="{col}" stroke-width="1.6" '
+                f'marker-start="url(#ar3)" marker-end="url(#ar3)"/>')
+    # B — над верхним срезом
+    o.append(f'<line x1="{x0}" y1="{yt0-6}" x2="{x0}" y2="{yt0-20}" stroke="#9aa0b8" stroke-width=".7"/>'
+             f'<line x1="{x1}" y1="{yt0-6}" x2="{x1}" y2="{yt0-20}" stroke="#9aa0b8" stroke-width=".7"/>'
+             f'<line x1="{x0+1}" y1="{yt0-14}" x2="{x1-1}" y2="{yt0-14}" stroke="{ORANGE}" stroke-width="1.6" marker-start="url(#ar3)" marker-end="url(#ar3)"/>'
+             f'<text x="{x0-6}" y="{yt0-10}" style="font-size:14px;font-weight:800;text-anchor:end" fill="{ORANGE}">B</text>')
+    # H, d, H — справа; D — дальше справа
+    xa = x1 + 26
+    o.append(dim(xa, yt0, yt1, BLUE) + dim(xa, yr0, yr1, PURPLE) + dim(xa, yb0, yb1, BLUE))
+    o.append(f'<text x="{xa+7}" y="{yt0+Hh/2+5}" style="font-size:14px;font-weight:800" fill="{BLUE}">H</text>'
+             f'<text x="{xa+7}" y="{cy+5}" style="font-size:14px;font-weight:800" fill="{PURPLE}">d</text>'
+             f'<text x="{xa+7}" y="{yb0+Hh/2+5}" style="font-size:14px;font-weight:800" fill="{BLUE}">H</text>')
+    xD = x1 + 80
+    o.append(dim(xD, yt0, yb1, INK) + f'<text x="{xD+7}" y="{cy+5}" style="font-size:14px;font-weight:800" fill="{INK}">D</text>')
+    return svg(xD + 30, yb1 + 12, ''.join(o))
 
 
 def allowed_tab(hl=None):
@@ -71,6 +105,7 @@ EXTRA2 = '''
 .figrow{display:flex;justify-content:space-around;align-items:center;margin:4px 0 12px}
 .at{width:auto;margin:8px auto 6px}.at td,.at th{padding:5px 16px;text-align:center;border:1px solid #d9dbe5;white-space:nowrap}.at th{background:#f6f5f0}
 .at td.hl{background:#fdf3ea;font-weight:700}
+.cap{text-align:center}.cap>div{font-size:9pt;font-weight:700;color:#6b7390;margin-top:2px}
 .mk{display:flex;justify-content:center;align-items:flex-start;gap:10px;margin:6px 0 14px}
 .mkp{display:flex;flex-direction:column;align-items:center}
 .mkn{font-size:38pt;font-weight:800;line-height:1.05;font-family:Inter}
@@ -92,7 +127,8 @@ A('<div class="storybox">' + T(
     'Буква R означает радиальную конструкцию шины, а число после неё — диаметр диска $d$ <b>в дюймах</b> (1 дюйм = 25,4 мм).<br>'
     'Завод выпускает автомобили с шинами <b>205/60 R16</b> и разрешает ставить другие размеры из таблицы.') + '</div>')
 A(marking())
-A(f'<div class="figrow"><div>{profile()}</div><div>{tire()}</div></div>')
+A(f'<div class="figrow"><div class="cap">{profile()}<div>Колесо в разрезе</div></div>'
+  f'<div class="cap">{tire()}<div>Колесо сбоку</div></div></div>')
 A('<table class="ftab"><tr><th>Высота боковины</th><th>Диаметр диска</th><th>Диаметр колеса</th><th>Радиус колеса</th></tr><tr>'
   + ''.join(f'<td>{T(x)}</td>' for x in ['$H=B*p:100$', '$d=$ дюймы $*25{,}4$', '$D=d+2H$', '$R=D:2$']) + '</tr></table>')
 
