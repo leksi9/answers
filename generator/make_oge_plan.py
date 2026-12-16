@@ -203,8 +203,8 @@ A('<div class="kinds">'
   f'<div class="kind1"><div class="kn" style="color:{BLUE}">Вид 1</div><div class="kt">4 пункта на клетках</div>'
   + T('<p>Шоссе с поворотом под прямым углом, лесная дорожка и тропинка. Едут на велосипеде.</p>'
       '<p><b>Расстояния не даны</b> — считаем клетки и умножаем на длину клетки.</p>') + '</div>'
-  f'<div class="kind1"><div class="kn" style="color:{ORANGE}">Вид 2</div><div class="kt">Много пунктов, расстояния в тексте</div>'
-  + T('<p>Два шоссе под прямым углом и несколько просёлков. Едут на машине.</p>'
+  f'<div class="kind1"><div class="kn" style="color:{ORANGE}">Вид 2</div><div class="kt">8 пунктов, расстояния в тексте</div>'
+  + T('<p>Два шоссе под прямым углом и три просёлка между ними. Едут на машине.</p>'
       '<p><b>Расстояния даны в тексте</b> — складываем участки, плюс вопросы про бензин.</p>') + '</div></div>')
 A('<div class="facts">'
   f'<div class="fact"><div class="n" style="color:{ORANGE}">1</div>{T("Шоссе — катеты, прямая дорога — <b>гипотенуза</b>: $\\sqrt{a^2+b^2}$.")}</div>'
@@ -264,7 +264,7 @@ A(TYPE1('Время в пути',
         after=SM1()))
 
 # ================================================================ ВИД 2
-A(f'<section class="type"><div class="tag" style="color:{ORANGE}">Вид 2</div><h2>Много пунктов, расстояния в тексте</h2>')
+A(f'<section class="type"><div class="tag" style="color:{ORANGE}">Вид 2</div><h2>8 пунктов, расстояния в тексте</h2>')
 A('<div class="storybox">' + T(STORY) + '</div>')
 A(f'<div class="planwrap">{themap(8.6)}</div></section>')
 
