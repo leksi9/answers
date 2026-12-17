@@ -12,6 +12,7 @@
 | Площади и теорема Фалеса | 10 | [ploshchadi-fales.pdf](otvety/kartochki/ploshchadi-fales.pdf) |
 | Тригонометрия для геометрии | 10 | [trigonometriya.pdf](otvety/kartochki/trigonometriya.pdf) |
 | Одна функция → остальные | 10 | [trig-trenirovka.pdf](otvety/kartochki/trig-trenirovka.pdf) |
+| Физика: законы сохранения импульса и энергии | 9 | [zakony-sohraneniya.pdf](otvety/kartochki/zakony-sohraneniya.pdf) |
 
 ## Конспекты
 
@@ -63,6 +64,7 @@
 Скрипты, которыми сделаны карточки, ДЗ и сайт. Нужны Python 3, Pillow, Playwright (Chromium),
 poppler (`pdftoppm`, `pdfinfo`) и шрифты Inter и Latin Modern Roman.
 
+- `make_fizika_zakony.py` — карточки «Законы сохранения импульса и энергии» (физика, 9 класс), на шаблоне `make_sets.py`
 - `make_cards.py` — общая библиотека карточек (чертежи, шаблон 1920×1080) + набор «Площади и Фалес»
 - `make_trig.py`, `make_trig2.py` — тригонометрия
 - `make_sets.py` — подобие и теоремы синусов/косинусов (`python make_sets.py sim|law`)
