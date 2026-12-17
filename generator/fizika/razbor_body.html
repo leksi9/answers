@@ -1,0 +1,174 @@
+<style>
+.zd { border: 1px solid var(--line); border-radius: 8pt; padding: 9pt 13pt 10pt; margin: 0 0 11pt; break-inside: avoid; }
+.zd .hd { display: flex; align-items: center; gap: 8pt; margin-bottom: 4pt; }
+.zd .k { flex: 0 0 20pt; height: 20pt; border-radius: 4pt; color: #fff; font-weight: 700; font-size: 9.5pt; display: flex; align-items: center; justify-content: center; }
+.zd .tp { font-size: 7.5pt; font-weight: 800; letter-spacing: .6pt; color: var(--mut); }
+.zd .q { font-weight: 700; margin-bottom: 6pt; }
+.zd .cols { display: flex; gap: 14pt; align-items: flex-start; }
+.zd .dano { flex: 0 0 120pt; background: var(--box); border-radius: 6pt; padding: 6pt 9pt; font-size: 9.8pt; line-height: 1.55; }
+.zd .dano b { display: block; font-size: 7.5pt; letter-spacing: .6pt; color: var(--mut); margin-bottom: 2pt; }
+.zd .sol { flex: 1; }
+.zd .sol ol { margin: 0 0 3pt; padding-left: 15pt; } .zd .sol li { margin-bottom: 3pt; }
+.zd .ans { color: var(--green); font-weight: 700; margin-top: 3pt; }
+.zd .tip { margin-top: 6pt; background: #fdf0e6; border-left: 3px solid var(--or); border-radius: 0 6pt 6pt 0; padding: 5pt 9pt; font-size: 9.5pt; }
+.zd .tip b { color: var(--or); }
+.zd .fig { flex: 0 0 auto; text-align: center; }
+</style>
+
+<div class="kick">ФИЗИКА · 9 КЛАСС · КИНЕМАТИКА И СИЛЫ · РАЗБОР</div>
+<h1 style="font-size:26pt">Решения задач 15–24</h1>
+<div class="toc">Решения задач для самостоятельной работы из конспекта «Кинематика и силы». У каждой задачи: «Дано» в СИ, решение по шагам с объяснением, ответ и на что обратить внимание. Везде $g = 10\ \text{м/с}^2$.</div>
+
+<!-- 15 -->
+<div class="zd"><div class="hd"><span class="k kB">15</span><span class="tp">УРОВЕНЬ B · ВСЕМИРНОЕ ТЯГОТЕНИЕ</span></div>
+<div class="q">Сила тяготения между двумя телами 9 Н. Какой она станет, если расстояние между ними увеличить в 3 раза?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$F_1 = 9$ Н<br>$r_2 = 3r_1$<br>$F_2 - ?$</div>
+<div class="sol"><ol>
+<li>Закон всемирного тяготения: $F = G\dfrac{m_1 m_2}{r^2}$. Массы и $G$ не меняются, меняется только $r$.</li>
+<li>Делим вторую силу на первую — всё одинаковое сокращается: $\dfrac{F_2}{F_1} = \dfrac{r_1^2}{r_2^2} = \dfrac{r_1^2}{9r_1^2} = \dfrac{1}{9}$.</li>
+<li>$F_2 = \dfrac{9}{9} = 1$ Н.</li></ol>
+<div class="ans">Ответ: 1 Н</div></div></div>
+<div class="tip"><b>Важно:</b> расстояние стоит в квадрате, поэтому «в 3 раза дальше» — это «в 9 раз слабее», а не в 3.</div></div>
+
+<!-- 16 -->
+<div class="zd"><div class="hd"><span class="k kB">16</span><span class="tp">УРОВЕНЬ B · ГРАФИК СКОРОСТИ</span></div>
+<div class="q">Тело из состояния покоя равномерно разгоняется до 12 м/с за 6 с, а затем 4 с движется равномерно. Нарисуйте график $v(t)$ и найдите весь путь.</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$v_0 = 0$<br>$v_1 = 12$ м/с<br>$t_1 = 6$ с<br>$t_2 = 4$ с<br>$s - ?$</div>
+<div class="sol"><ol>
+<li><b>Участок 1</b> — разгон: $a = \dfrac{v_1 - v_0}{t_1} = \dfrac{12}{6} = 2$ м/с²; $s_1 = \dfrac{at_1^2}{2} = \dfrac{2 \cdot 36}{2} = 36$ м.</li>
+<li><b>Участок 2</b> — равномерное движение со скоростью 12 м/с: $s_2 = v_1 t_2 = 12 \cdot 4 = 48$ м.</li>
+<li>Весь путь: $s = 36 + 48 = 84$ м.</li>
+<li><b>Проверка по графику:</b> путь — площадь трапеции: $\dfrac{(10 + 4)}{2} \cdot 12 = 84$ м. Сошлось.</li></ol>
+<div class="ans">Ответ: 84 м</div></div>
+<div class="fig"><svg width="175" height="130" viewBox="0 0 175 130">
+<line x1="25" y1="110" x2="165" y2="110" stroke="#1d2433" stroke-width="1.2"/><polygon points="169,110 161,106 161,114" fill="#1d2433"/>
+<line x1="25" y1="110" x2="25" y2="8" stroke="#1d2433" stroke-width="1.2"/><polygon points="25,4 21,12 29,12" fill="#1d2433"/>
+<text x="32" y="12" font-size="9" font-style="italic">v, м/с</text><text x="150" y="102" font-size="9" font-style="italic">t, с</text>
+<polygon points="25,110 97,35 145,35 145,110" fill="#2f6fde" fill-opacity=".15"/>
+<polyline points="25,110 97,35 145,35" fill="none" stroke="#2f6fde" stroke-width="2.2"/>
+<line x1="97" y1="35" x2="97" y2="110" stroke="#9aa3b2" stroke-dasharray="3 3"/>
+<text x="93" y="123" font-size="9">6</text><text x="138" y="123" font-size="9">10</text><text x="8" y="39" font-size="9">12</text>
+<text x="58" y="96" font-size="9" fill="#2f6fde">36 м</text><text x="108" y="78" font-size="9" fill="#2f6fde">48 м</text>
+</svg></div></div></div>
+
+<!-- 17 -->
+<div class="zd"><div class="hd"><span class="k kC">17</span><span class="tp">УРОВЕНЬ C · СВОБОДНОЕ ПАДЕНИЕ</span></div>
+<div class="q">Тело падает с высоты 80 м. Сколько времени длится падение, какова скорость у земли и какой путь тело проходит за последнюю секунду?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$h = 80$ м<br>$v_0 = 0$<br>$t,\ v,\ \Delta h - ?$</div>
+<div class="sol"><ol>
+<li><b>Время.</b> $h = \dfrac{gt^2}{2} \Rightarrow t = \sqrt{\dfrac{2h}{g}} = \sqrt{\dfrac{160}{10}} = \sqrt{16} = 4$ с.</li>
+<li><b>Скорость.</b> $v = gt = 10 \cdot 4 = 40$ м/с.</li>
+<li><b>Последняя секунда</b> — это промежуток от 3-й до 4-й секунды. За первые 3 с тело пролетело $h_3 = \dfrac{10 \cdot 3^2}{2} = 45$ м.</li>
+<li>Значит, за последнюю секунду: $\Delta h = 80 - 45 = 35$ м.</li></ol>
+<div class="ans">Ответ: 4 с; 40 м/с; 35 м</div></div></div>
+<div class="tip"><b>Ловушка:</b> путь за последнюю секунду — это не $gt^2/2$ при $t = 1$ (было бы 5 м). Считаем «весь путь минус путь без последней секунды».</div></div>
+
+<!-- 18 -->
+<div class="zd"><div class="hd"><span class="k kC">18</span><span class="tp">УРОВЕНЬ C · ВТОРОЙ ЗАКОН НЬЮТОНА</span></div>
+<div class="q">Автомобиль массой 1,5 т разгоняется из покоя до 72 км/ч за 10 с. Сила сопротивления 500 Н. Найдите силу тяги.</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m = 1500$ кг<br>$v_0 = 0$<br>$v = 20$ м/с<br>$t = 10$ с<br>$F_\text{с} = 500$ Н<br>$F_\text{т} - ?$</div>
+<div class="sol"><ol>
+<li><b>Кинематика</b> — находим ускорение: $a = \dfrac{v - v_0}{t} = \dfrac{20}{10} = 2$ м/с².</li>
+<li><b>Рисунок:</b> вперёд действует сила тяги, назад — сила сопротивления. Вертикальные силы ($mg$ и $N$) уравновешены. Ось $x$ — по движению.</li>
+<li><b>Второй закон</b> на ось $x$: $F_\text{т} - F_\text{с} = ma$.</li>
+<li>$F_\text{т} = ma + F_\text{с} = 1500 \cdot 2 + 500 = 3500$ Н.</li></ol>
+<div class="ans">Ответ: 3500 Н = 3,5 кН</div></div>
+<div class="fig"><svg width="160" height="80" viewBox="0 0 160 80">
+<line x1="5" y1="62" x2="155" y2="62" stroke="#9aa3b2" stroke-width="1.5"/>
+<rect x="50" y="32" width="56" height="22" rx="5" fill="#f4efe6" stroke="#1d2433" stroke-width="1.4"/>
+<circle cx="63" cy="56" r="6" fill="#1d2433"/><circle cx="93" cy="56" r="6" fill="#1d2433"/>
+<line x1="106" y1="40" x2="145" y2="40" stroke="#17955a" stroke-width="2.4"/><polygon points="151,40 141,35 141,45" fill="#17955a"/><text x="118" y="30" font-size="10" font-style="italic" fill="#17955a" font-weight="700">Fт</text>
+<line x1="50" y1="40" x2="20" y2="40" stroke="#d33f6b" stroke-width="2.4"/><polygon points="14,40 24,35 24,45" fill="#d33f6b"/><text x="16" y="30" font-size="10" font-style="italic" fill="#d33f6b" font-weight="700">Fс</text>
+</svg></div></div></div>
+
+<!-- 19 -->
+<div class="zd"><div class="hd"><span class="k kC">19</span><span class="tp">УРОВЕНЬ C · СИЛА ТРЕНИЯ</span></div>
+<div class="q">Санки массой 20 кг тянут по горизонтали из состояния покоя; за 5 с они проехали 10 м. Коэффициент трения 0,1. Найдите силу тяги.</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m = 20$ кг<br>$v_0 = 0$<br>$t = 5$ с<br>$s = 10$ м<br>$\mu = 0{,}1$<br>$F - ?$</div>
+<div class="sol"><ol>
+<li><b>Кинематика</b>: из покоя $s = \dfrac{at^2}{2} \Rightarrow a = \dfrac{2s}{t^2} = \dfrac{20}{25} = 0{,}8$ м/с².</li>
+<li><b>Трение</b>: по вертикали $N = mg = 200$ Н, значит $F_\text{тр} = \mu N = 0{,}1 \cdot 200 = 20$ Н.</li>
+<li><b>Второй закон</b> по горизонтали: $F - F_\text{тр} = ma$.</li>
+<li>$F = ma + F_\text{тр} = 20 \cdot 0{,}8 + 20 = 16 + 20 = 36$ Н.</li></ol>
+<div class="ans">Ответ: 36 Н</div></div></div>
+<div class="tip"><b>Схема задач 18–19 одна и та же:</b> ускорение из кинематики → все силы на рисунке → $\sum F = ma$. Частая ошибка — написать $F = ma$ и забыть трение или сопротивление.</div></div>
+
+<!-- 20 -->
+<div class="zd"><div class="hd"><span class="k kC">20</span><span class="tp">УРОВЕНЬ C · ВЕС В ЛИФТЕ</span></div>
+<div class="q">Человек массой 70 кг стоит в лифте, который движется вниз и разгоняется с ускорением 1 м/с². Найдите вес человека.</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m = 70$ кг<br>$a = 1$ м/с², вниз<br>$P - ?$</div>
+<div class="sol"><ol>
+<li>Лифт едет вниз и <b>разгоняется</b> — значит, ускорение направлено <b>вниз</b> (по скорости).</li>
+<li>На человека действуют $mg$ вниз и сила реакции пола $N$ вверх. Ось — вниз, по ускорению.</li>
+<li>Второй закон: $mg - N = ma \Rightarrow N = m(g - a) = 70 \cdot (10 - 1) = 630$ Н.</li>
+<li>По третьему закону человек давит на пол с той же силой: $P = N = 630$ Н.</li></ol>
+<div class="ans">Ответ: 630 Н (в покое было бы 700 Н)</div></div>
+<div class="fig"><svg width="110" height="120" viewBox="0 0 110 120">
+<rect x="10" y="5" width="90" height="105" rx="3" fill="none" stroke="#9aa3b2" stroke-width="1.5"/>
+<line x1="10" y1="95" x2="100" y2="95" stroke="#1d2433" stroke-width="1.5"/>
+<rect x="45" y="45" width="20" height="50" rx="8" fill="#e8ddf9" stroke="#7c4ddb"/>
+<line x1="55" y1="95" x2="55" y2="20" stroke="#2f6fde" stroke-width="2.2"/><polygon points="55,14 50,24 60,24" fill="#2f6fde"/><text x="62" y="24" font-size="10" font-style="italic" fill="#2f6fde" font-weight="700">N</text>
+<line x1="38" y1="60" x2="38" y2="100" stroke="#7c4ddb" stroke-width="2.2"/><polygon points="38,106 33,96 43,96" fill="#7c4ddb"/><text x="14" y="70" font-size="10" font-style="italic" fill="#7c4ddb" font-weight="700">mg</text>
+<line x1="82" y1="40" x2="82" y2="72" stroke="#e36d19" stroke-width="2"/><polygon points="82,78 77,68 87,68" fill="#e36d19"/><text x="78" y="34" font-size="10" font-style="italic" fill="#e36d19" font-weight="700">a</text>
+</svg></div></div></div>
+
+<!-- 21 -->
+<div class="zd"><div class="hd"><span class="k kC">21</span><span class="tp">УРОВЕНЬ C · ДВИЖЕНИЕ ПО ОКРУЖНОСТИ И СИЛЫ</span></div>
+<div class="q">Автомобиль массой 1 т проезжает середину выпуклого моста радиусом 40 м со скоростью 10 м/с. С какой силой он давит на мост?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m = 1000$ кг<br>$R = 40$ м<br>$v = 10$ м/с<br>$P - ?$</div>
+<div class="sol"><ol>
+<li>На мосту машина движется по дуге окружности, поэтому у неё есть <b>центростремительное ускорение</b>. В верхней точке оно направлено вниз, к центру: $a = \dfrac{v^2}{R} = \dfrac{100}{40} = 2{,}5$ м/с².</li>
+<li>Силы: $mg$ вниз, $N$ вверх. Ось — вниз, по ускорению: $mg - N = ma$.</li>
+<li>$N = m(g - a) = 1000 \cdot (10 - 2{,}5) = 7500$ Н.</li>
+<li>По третьему закону машина давит на мост с силой $P = N = 7500$ Н.</li></ol>
+<div class="ans">Ответ: 7500 Н — меньше, чем $mg = 10\,000$ Н</div></div>
+<div class="fig"><svg width="150" height="120" viewBox="0 0 150 120">
+<path d="M 5 75 Q 75 15 145 75" fill="none" stroke="#1d2433" stroke-width="2"/>
+<rect x="60" y="30" width="30" height="14" rx="4" fill="#f4efe6" stroke="#1d2433" stroke-width="1.2"/>
+<line x1="75" y1="30" x2="75" y2="6" stroke="#2f6fde" stroke-width="2.2"/><polygon points="75,1 70,10 80,10" fill="#2f6fde"/><text x="81" y="12" font-size="10" font-style="italic" fill="#2f6fde" font-weight="700">N</text>
+<line x1="68" y1="44" x2="68" y2="92" stroke="#7c4ddb" stroke-width="2.2"/><polygon points="68,98 63,88 73,88" fill="#7c4ddb"/><text x="44" y="96" font-size="10" font-style="italic" fill="#7c4ddb" font-weight="700">mg</text>
+<line x1="84" y1="50" x2="84" y2="80" stroke="#e36d19" stroke-width="2"/><polygon points="84,86 79,76 89,76" fill="#e36d19"/><text x="90" y="76" font-size="10" font-style="italic" fill="#e36d19" font-weight="700">a</text>
+<text x="70" y="115" font-size="8" fill="#5b6474">к центру</text>
+</svg></div></div>
+<div class="tip"><b>Смысл:</b> на выпуклом мосту машина «легчает» — поэтому на большой скорости её может подбросить. На вогнутом мосту наоборот: $N = m(g + a)$.</div></div>
+
+<!-- 22 -->
+<div class="zd"><div class="hd"><span class="k kC">22</span><span class="tp">УРОВЕНЬ C · БРОСОК ВВЕРХ</span></div>
+<div class="q">Мяч, брошенный вертикально вверх, упал обратно через 4 с. Найдите начальную скорость и высоту подъёма.</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$t_\text{полёта} = 4$ с<br>$v_0,\ h - ?$</div>
+<div class="sol"><ol>
+<li>Время подъёма равно времени падения, поэтому мяч поднимался $t_\text{под} = 4 : 2 = 2$ с.</li>
+<li>В верхней точке $v = 0$: $0 = v_0 - gt_\text{под} \Rightarrow v_0 = 10 \cdot 2 = 20$ м/с.</li>
+<li>Высота: $h = \dfrac{v_0^2}{2g} = \dfrac{400}{20} = 20$ м. (Проверка: с вершины мяч падает 2 с, $\dfrac{gt^2}{2} = \dfrac{10 \cdot 4}{2} = 20$ м.)</li></ol>
+<div class="ans">Ответ: 20 м/с; 20 м</div></div></div>
+<div class="tip"><b>Ловушка:</b> подставить в формулы все 4 с. Подъём — только половина полёта.</div></div>
+
+<!-- 23 -->
+<div class="zd"><div class="hd"><span class="k kC">23</span><span class="tp">УРОВЕНЬ C · ТОРМОЖЕНИЕ ТРЕНИЕМ</span></div>
+<div class="q">Шайба скользит по льду с начальной скоростью 6 м/с, коэффициент трения 0,3. Через какое время и на каком расстоянии она остановится?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$v_0 = 6$ м/с<br>$v = 0$<br>$\mu = 0{,}3$<br>$t,\ s - ?$</div>
+<div class="sol"><ol>
+<li>По горизонтали на шайбу действует только сила трения, против движения. Второй закон: $F_\text{тр} = ma \Rightarrow \mu mg = ma$.</li>
+<li>Масса сокращается: $a = \mu g = 0{,}3 \cdot 10 = 3$ м/с² (тормозит).</li>
+<li>Время: $0 = v_0 - at \Rightarrow t = \dfrac{v_0}{a} = \dfrac{6}{3} = 2$ с.</li>
+<li>Путь: $s = \dfrac{v_0^2}{2a} = \dfrac{36}{6} = 6$ м. (Проверка: $s = v_0t - \dfrac{at^2}{2} = 12 - 6 = 6$ м.)</li></ol>
+<div class="ans">Ответ: 2 с; 6 м</div></div></div>
+<div class="tip"><b>Важно:</b> массу не дали — и она не нужна. Если в задаче на трение нет массы, скорее всего, она сократится.</div></div>
+
+<!-- 24 -->
+<div class="zd"><div class="hd"><span class="k kC">24</span><span class="tp">УРОВЕНЬ C · ТЯГОТЕНИЕ И ВЫСОТА</span></div>
+<div class="q">На какой высоте над поверхностью Земли сила тяжести в 4 раза меньше, чем у поверхности? Радиус Земли 6400 км.</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$F_2 = \dfrac{F_1}{4}$<br>$R = 6400$ км<br>$h - ?$</div>
+<div class="sol"><ol>
+<li>В законе тяготения $r$ — расстояние <b>до центра Земли</b>. У поверхности $r_1 = R$, на высоте $h$: $r_2 = R + h$.</li>
+<li>$F \sim \dfrac{1}{r^2}$: сила меньше в 4 раза $\Rightarrow$ $r^2$ больше в 4 раза $\Rightarrow$ $r$ больше в 2 раза: $r_2 = 2R$.</li>
+<li>$h = r_2 - R = 2R - R = R = 6400$ км.</li></ol>
+<div class="ans">Ответ: 6400 км</div></div>
+<div class="fig"><svg width="130" height="130" viewBox="0 0 130 130">
+<circle cx="65" cy="80" r="34" fill="#dbe8fb" stroke="#2f6fde" stroke-width="1.5"/>
+<circle cx="65" cy="80" r="2.5" fill="#1d2433"/>
+<line x1="65" y1="80" x2="65" y2="46" stroke="#1d2433" stroke-width="1.4"/><text x="70" y="68" font-size="10" font-style="italic">R</text>
+<line x1="65" y1="46" x2="65" y2="12" stroke="#e36d19" stroke-width="1.8" stroke-dasharray="4 3"/><text x="70" y="32" font-size="10" font-style="italic" fill="#e36d19">h = R</text>
+<circle cx="65" cy="12" r="4" fill="#e36d19"/>
+</svg></div></div>
+<div class="tip"><b>Ловушка:</b> ответить «$2R$ = 12 800 км». $2R$ — это расстояние до центра, а высота отсчитывается от поверхности.</div></div>
