@@ -40,6 +40,7 @@
 
 | ДЗ | Класс | Ответы |
 |---|---|---|
+| Физика: законы сохранения импульса и энергии | 9 | [dz-zakony-sohraneniya.pdf](otvety/dz/dz-zakony-sohraneniya.pdf) |
 | Свойства фигур и площади | 8 | [dz-svoystva-figur.pdf](otvety/dz/dz-svoystva-figur.pdf) |
 | Площади фигур и теорема Пифагора | 8 | [dz-ploshchadi-pifagor.pdf](otvety/dz/dz-ploshchadi-pifagor.pdf) |
 | Тригонометрия: синус, косинус, тангенс | 10 | [dz-trigonometriya.pdf](otvety/dz/dz-trigonometriya.pdf) |
