@@ -1,0 +1,182 @@
+<style>
+.zd { border: 1px solid var(--line); border-radius: 8pt; padding: 9pt 13pt 10pt; margin: 0 0 11pt; break-inside: avoid; }
+.zd .hd { display: flex; align-items: center; gap: 8pt; margin-bottom: 4pt; }
+.zd .k { flex: 0 0 20pt; height: 20pt; border-radius: 4pt; color: #fff; font-weight: 700; font-size: 9.5pt; display: flex; align-items: center; justify-content: center; }
+.zd .tp { font-size: 7.5pt; font-weight: 800; letter-spacing: .6pt; color: var(--mut); }
+.zd .q { font-weight: 700; margin-bottom: 6pt; }
+.zd .cols { display: flex; gap: 14pt; align-items: flex-start; }
+.zd .dano { flex: 0 0 120pt; background: var(--box); border-radius: 6pt; padding: 6pt 9pt; font-size: 9.8pt; line-height: 1.55; }
+.zd .dano b { display: block; font-size: 7.5pt; letter-spacing: .6pt; color: var(--mut); margin-bottom: 2pt; }
+.zd .sol { flex: 1; }
+.zd .sol ol { margin: 0 0 3pt; padding-left: 15pt; } .zd .sol li { margin-bottom: 3pt; }
+.zd .ans { color: var(--green); font-weight: 700; margin-top: 3pt; }
+.zd .tip { margin-top: 6pt; background: #fdf0e6; border-left: 3px solid var(--or); border-radius: 0 6pt 6pt 0; padding: 5pt 9pt; font-size: 9.5pt; }
+.zd .tip b { color: var(--or); }
+.zd .fig { flex: 0 0 auto; text-align: center; }
+</style>
+<div class="kick">ФИЗИКА · 9 КЛАСС · РАБОТА И ЭНЕРГИЯ · РАЗБОР</div>
+<h1 style="font-size:26pt">Решения задач 15–25</h1>
+<div class="toc">Решения задач для самостоятельной работы из конспекта «Работа и энергия». У каждой задачи: «Дано» в СИ, решение по шагам с объяснением, ответ и на что обратить внимание. Везде $g = 10\ \text{м/с}^2$, сопротивлением воздуха пренебрегаем.</div>
+
+<div class="warn" style="margin-bottom:11pt"><b>Общая схема для задач на закон сохранения.</b> 1) Выбрать два положения: «было» и «стало». 2) Выбрать нулевой уровень высоты. 3) Для каждого положения записать $E_\text{к}$ и $E_\text{п}$: где тело остановилось — $E_\text{к} = 0$, где оно на нулевом уровне — $E_\text{п} = 0$. 4) Без трения $E_1 = E_2$, с трением $E_2 = E_1 + A_\text{тр}$. 5) Сократить массу, если можно.</div>
+
+<!-- 15 -->
+<div class="zd"><div class="hd"><span class="k kB">15</span><span class="tp">УРОВЕНЬ B · ЭНЕРГИЯ ПРУЖИНЫ</span></div>
+<div class="q">Пружину пистолета жёсткостью 200 Н/м сжали на 3 см. На какую высоту взлетит шарик массой 5 г при выстреле вверх?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$k = 200$ Н/м<br>$x = 0{,}03$ м<br>$m = 0{,}005$ кг<br>$h - ?$</div>
+<div class="sol"><ol>
+<li><b>Было:</b> пружина сжата, шарик покоится — есть только энергия пружины $\dfrac{kx^2}{2}$.</li>
+<li><b>Стало:</b> шарик в верхней точке, $v = 0$ — есть только $mgh$.</li>
+<li>Закон сохранения: $\dfrac{kx^2}{2} = mgh$.</li>
+<li>$\dfrac{kx^2}{2} = \dfrac{200 \cdot 0{,}0009}{2} = 0{,}09$ Дж; $\ h = \dfrac{0{,}09}{0{,}005 \cdot 10} = \dfrac{0{,}09}{0{,}05} = 1{,}8$ м.</li></ol>
+<div class="ans">Ответ: 1,8 м</div></div>
+<div class="fig"><svg width="120" height="140" viewBox="0 0 120 140">
+<rect x="35" y="95" width="30" height="40" fill="none" stroke="#1d2433" stroke-width="1.4"/>
+<polyline points="50,133 42,128 58,123 42,118 58,113 42,108 50,104" fill="none" stroke="#7c4ddb" stroke-width="1.6"/>
+<circle cx="50" cy="98" r="5" fill="#e36d19"/>
+<circle cx="50" cy="12" r="5" fill="#e36d19" fill-opacity=".45"/>
+<line x1="50" y1="88" x2="50" y2="22" stroke="#9aa3b2" stroke-dasharray="3 3"/>
+<line x1="85" y1="98" x2="85" y2="12" stroke="#1d2433" stroke-width="1.2"/><polygon points="85,8 81,16 89,16" fill="#1d2433"/><polygon points="85,102 81,94 89,94" fill="#1d2433"/>
+<text x="90" y="58" font-size="11" font-style="italic">h</text>
+<text x="70" y="128" font-size="8" fill="#7c4ddb">kx²/2</text><text x="60" y="10" font-size="8" fill="#e36d19">mgh</text>
+</svg></div></div>
+<div class="tip"><b>Ловушка:</b> подставить 3 см и 5 г без перевода в СИ или забыть квадрат у $x$.</div></div>
+
+<!-- 16 -->
+<div class="zd"><div class="hd"><span class="k kB">16</span><span class="tp">УРОВЕНЬ B · БРОСОК ВНИЗ И ОТСКОК</span></div>
+<div class="q">Мяч бросили вниз с высоты 3 м со скоростью 4 м/с. На какую высоту он подскочит после удара без потерь энергии?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$h_1 = 3$ м<br>$v_1 = 4$ м/с<br>$h_2 - ?$</div>
+<div class="sol"><ol>
+<li>Нулевой уровень — земля. <b>Было</b> (момент броска): у мяча есть и высота, и скорость: $E_1 = \dfrac{mv_1^2}{2} + mgh_1$.</li>
+<li><b>Стало</b> (верхняя точка после отскока): $v = 0$, $E_2 = mgh_2$.</li>
+<li>Потерь нет: $\dfrac{mv_1^2}{2} + mgh_1 = mgh_2$. Делим на $mg$: $h_2 = h_1 + \dfrac{v_1^2}{2g}$.</li>
+<li>$h_2 = 3 + \dfrac{16}{20} = 3 + 0{,}8 = 3{,}8$ м.</li></ol>
+<div class="ans">Ответ: 3,8 м — выше точки броска</div></div></div>
+<div class="tip"><b>Смысл:</b> начальная скорость добавила энергии, поэтому мяч поднимается выше, чем его бросили. Удар об землю «без потерь» просто разворачивает скорость, энергия не меняется.</div></div>
+
+<!-- 17 -->
+<div class="zd"><div class="hd"><span class="k kB">17</span><span class="tp">УРОВЕНЬ B · ПРОВЕРКА ПРАВДОПОДОБИЯ</span></div>
+<div class="q">Мальчик утверждает, что съехал на санках с горки высотой 7,2 м и внизу имел скорость 15 м/с. Может ли это быть?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$h = 7{,}2$ м<br>$v_0 = 0$<br>$v = 15$ м/с?</div>
+<div class="sol"><ol>
+<li>Найдём <b>максимально возможную</b> скорость — как будто трения нет совсем: $mgh = \dfrac{mv_\text{max}^2}{2}$.</li>
+<li>$v_\text{max} = \sqrt{2gh} = \sqrt{2 \cdot 10 \cdot 7{,}2} = \sqrt{144} = 12$ м/с.</li>
+<li>С трением скорость будет ещё меньше. А мальчик говорит 15 м/с > 12 м/с — для этого нужна энергия, которой у санок не было.</li></ol>
+<div class="ans">Ответ: не может, максимум 12 м/с</div></div></div>
+<div class="tip"><b>Важно:</b> если санок не толкали, скорость внизу не может быть больше $\sqrt{2gh}$ — иначе энергия взялась бы ниоткуда.</div></div>
+
+<!-- 18 -->
+<div class="zd"><div class="hd"><span class="k kB">18</span><span class="tp">УРОВЕНЬ B · МОЩНОСТЬ</span></div>
+<div class="q">Кран мощностью 6 кВт равномерно поднимает груз массой 1,5 т. С какой скоростью движется груз?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$N = 6000$ Вт<br>$m = 1500$ кг<br>$v - ?$</div>
+<div class="sol"><ol>
+<li>Подъём равномерный — значит, сила троса уравновешивает силу тяжести: $F = mg = 1500 \cdot 10 = 15\,000$ Н.</li>
+<li>Мощность при равномерном движении: $N = Fv$.</li>
+<li>$v = \dfrac{N}{F} = \dfrac{6000}{15\,000} = 0{,}4$ м/с.</li></ol>
+<div class="ans">Ответ: 0,4 м/с</div></div></div>
+<div class="tip"><b>Важно:</b> формулу $N = Fv$ берём, когда даны мощность и сила, а спрашивают скорость (или наоборот) — время тут не нужно.</div></div>
+
+<!-- 19 -->
+<div class="zd"><div class="hd"><span class="k kC">19</span><span class="tp">УРОВЕНЬ C · РАБОТА ТРЕНИЯ</span></div>
+<div class="q">Санки массой 5 кг съехали с горки высотой 4 м и внизу имели скорость 6 м/с. Какую работу совершила сила трения?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m = 5$ кг<br>$h = 4$ м<br>$v_0 = 0$, $v = 6$ м/с<br>$A_\text{тр} - ?$</div>
+<div class="sol"><ol>
+<li>Нулевой уровень — низ горки. <b>Было</b> (наверху): $E_1 = mgh = 5 \cdot 10 \cdot 4 = 200$ Дж.</li>
+<li><b>Стало</b> (внизу): $E_2 = \dfrac{mv^2}{2} = \dfrac{5 \cdot 36}{2} = 90$ Дж.</li>
+<li>Механическая энергия уменьшилась — значит, работало трение: $A_\text{тр} = E_2 - E_1 = 90 - 200 = -110$ Дж.</li></ol>
+<div class="ans">Ответ: −110 Дж (110 Дж ушло в тепло)</div></div></div>
+<div class="tip"><b>Ловушка:</b> потерять минус. Работа трения всегда отрицательна — оно тормозит.</div></div>
+
+<!-- 20 -->
+<div class="zd"><div class="hd"><span class="k kC">20</span><span class="tp">УРОВЕНЬ C · ТЕОРЕМА О КИНЕТИЧЕСКОЙ ЭНЕРГИИ</span></div>
+<div class="q">Пуля массой 10 г, летевшая со скоростью 500 м/с, пробила доску толщиной 5 см и вылетела со скоростью 300 м/с. Найдите среднюю силу сопротивления доски.</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m = 0{,}01$ кг<br>$v_1 = 500$ м/с<br>$v_2 = 300$ м/с<br>$s = 0{,}05$ м<br>$F - ?$</div>
+<div class="sol"><ol>
+<li>Теорема о кинетической энергии: работа силы сопротивления равна изменению $E_\text{к}$: $A = \dfrac{mv_2^2}{2} - \dfrac{mv_1^2}{2}$.</li>
+<li>$A = 0{,}005 \cdot (90\,000 - 250\,000) = 0{,}005 \cdot (-160\,000) = -800$ Дж.</li>
+<li>Сила направлена против движения: $A = -Fs \Rightarrow F = \dfrac{800}{0{,}05} = 16\,000$ Н.</li></ol>
+<div class="ans">Ответ: 16 000 Н = 16 кН</div></div></div>
+<div class="tip"><b>Ловушка:</b> толщину доски не перевести в метры (ответ выйдет в 100 раз меньше) или вычесть скорости вместо квадратов скоростей.</div></div>
+
+<!-- 21 -->
+<div class="zd"><div class="hd"><span class="k kC">21</span><span class="tp">УРОВЕНЬ C · ТОРМОЖЕНИЕ ТРЕНИЕМ</span></div>
+<div class="q">Брусок массой 2 кг скользит по горизонтальному столу со скоростью 4 м/с, коэффициент трения 0,2. Какой путь он пройдёт до остановки?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m = 2$ кг<br>$v_0 = 4$ м/с, $v = 0$<br>$\mu = 0{,}2$<br>$s - ?$</div>
+<div class="sol"><ol>
+<li>Вся кинетическая энергия уходит на работу против трения: $\dfrac{mv_0^2}{2} = F_\text{тр} s$.</li>
+<li>На горизонтальном столе $N = mg$, поэтому $F_\text{тр} = \mu mg = 0{,}2 \cdot 2 \cdot 10 = 4$ Н.</li>
+<li>$E_\text{к} = \dfrac{2 \cdot 16}{2} = 16$ Дж $\Rightarrow s = \dfrac{16}{4} = 4$ м.</li>
+<li>В общем виде масса сокращается: $s = \dfrac{v_0^2}{2\mu g} = \dfrac{16}{4} = 4$ м.</li></ol>
+<div class="ans">Ответ: 4 м</div></div></div></div>
+
+<!-- 22 -->
+<div class="zd"><div class="hd"><span class="k kC">22</span><span class="tp">УРОВЕНЬ C · НЕУПРУГИЙ УДАР</span></div>
+<div class="q">Пластилиновый шарик массой 0,1 кг, летящий со скоростью 5 м/с, прилипает к покоящемуся шарику массой 0,4 кг. Найдите скорость после удара и количество теплоты.</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m_1 = 0{,}1$ кг<br>$v_1 = 5$ м/с<br>$m_2 = 0{,}4$ кг<br>$v_2 = 0$<br>$v,\ Q - ?$</div>
+<div class="sol"><ol>
+<li><b>Скорость — только по импульсу</b> (при неупругом ударе энергия не сохраняется): $m_1v_1 = (m_1 + m_2)v$.</li>
+<li>$v = \dfrac{0{,}1 \cdot 5}{0{,}5} = 1$ м/с.</li>
+<li>Энергия до удара: $\dfrac{0{,}1 \cdot 25}{2} = 1{,}25$ Дж. После: $\dfrac{0{,}5 \cdot 1}{2} = 0{,}25$ Дж.</li>
+<li>В тепло ушла разница: $Q = 1{,}25 - 0{,}25 = 1$ Дж.</li></ol>
+<div class="ans">Ответ: 1 м/с; 1 Дж</div></div>
+<div class="fig"><svg width="150" height="95" viewBox="0 0 150 95">
+<text x="2" y="12" font-size="8" fill="#5b6474">до</text>
+<circle cx="25" cy="28" r="7" fill="#e36d19"/><line x1="34" y1="28" x2="62" y2="28" stroke="#e36d19" stroke-width="2"/><polygon points="67,28 59,24 59,32" fill="#e36d19"/>
+<circle cx="100" cy="28" r="12" fill="#7c4ddb"/><text x="84" y="52" font-size="8" fill="#5b6474">покоится</text>
+<text x="2" y="70" font-size="8" fill="#5b6474">после</text>
+<circle cx="45" cy="80" r="7" fill="#e36d19"/><circle cx="62" cy="80" r="12" fill="#7c4ddb"/>
+<line x1="76" y1="80" x2="100" y2="80" stroke="#17955a" stroke-width="2"/><polygon points="105,80 97,76 97,84" fill="#17955a"/><text x="108" y="84" font-size="9" fill="#17955a">1 м/с</text>
+</svg></div></div>
+<div class="tip"><b>Ловушка:</b> искать скорость из равенства энергий. Слипание — неупругий удар: импульс сохраняется, энергия нет.</div></div>
+
+<!-- 23 -->
+<div class="zd"><div class="hd"><span class="k kC">23</span><span class="tp">УРОВЕНЬ C · ЛОБОВОЙ НЕУПРУГИЙ УДАР</span></div>
+<div class="q">Два одинаковых пластилиновых шарика летят навстречу с одинаковыми скоростями и слипаются. Какова скорость после удара? Куда делась кинетическая энергия?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m_1 = m_2 = m$<br>$v_1 = v$, $v_2 = -v$<br>$u - ?$</div>
+<div class="sol"><ol>
+<li>Импульс — вектор. Ось направим по первому шарику: $p_\text{до} = mv + m(-v) = 0$.</li>
+<li>Импульс сохраняется: $(m + m)u = 0 \Rightarrow u = 0$ — комок останавливается.</li>
+<li>Кинетическая энергия до удара $2 \cdot \dfrac{mv^2}{2} = mv^2$ не равна нулю, после — ноль. Вся она перешла во <b>внутреннюю энергию</b>: шарики нагрелись и деформировались.</li></ol>
+<div class="ans">Ответ: 0; вся кинетическая энергия ушла в тепло и деформацию</div></div></div>
+<div class="tip"><b>Смысл:</b> импульс может быть равен нулю, когда тела движутся, — потому что это вектор. Кинетическая энергия — скаляр, она не «гасится» направлениями.</div></div>
+
+<!-- 24 -->
+<div class="zd"><div class="hd"><span class="k kC">24</span><span class="tp">УРОВЕНЬ C · ИМПУЛЬС, ПОТОМ ЭНЕРГИЯ</span></div>
+<div class="q">Пуля массой 10 г, летящая горизонтально со скоростью 400 м/с, застревает в ящике с песком массой 1,99 кг, подвешенном на нити. На какую высоту поднимется ящик?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$m = 0{,}01$ кг<br>$v_0 = 400$ м/с<br>$M = 1{,}99$ кг<br>$h - ?$</div>
+<div class="sol"><p style="margin-bottom:3pt">Задача в два этапа, и на каждом свой закон.</p><ol>
+<li><b>Этап 1 — удар</b> (неупругий, пуля застряла). Сохраняется импульс: $mv_0 = (m + M)u$, $\ u = \dfrac{0{,}01 \cdot 400}{2} = 2$ м/с.</li>
+<li><b>Этап 2 — подъём</b> ящика с пулей на нити. Трения нет, сохраняется механическая энергия: $\dfrac{(m + M)u^2}{2} = (m + M)gh$.</li>
+<li>$h = \dfrac{u^2}{2g} = \dfrac{4}{20} = 0{,}2$ м.</li></ol>
+<div class="ans">Ответ: 0,2 м = 20 см</div></div>
+<div class="fig"><svg width="130" height="120" viewBox="0 0 130 120">
+<line x1="20" y1="6" x2="110" y2="6" stroke="#1d2433" stroke-width="2"/>
+<line x1="65" y1="6" x2="65" y2="70" stroke="#5b6474" stroke-width="1.2"/>
+<rect x="52" y="70" width="26" height="20" fill="#e9dcc3" stroke="#1d2433" stroke-width="1.2"/>
+<line x1="65" y1="6" x2="98" y2="60" stroke="#5b6474" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="88" y="58" width="26" height="20" fill="#e9dcc3" fill-opacity=".5" stroke="#1d2433" stroke-dasharray="3 3"/>
+<circle cx="18" cy="80" r="3" fill="#e36d19"/><line x1="23" y1="80" x2="45" y2="80" stroke="#e36d19" stroke-width="2"/><polygon points="50,80 42,76 42,84" fill="#e36d19"/>
+<line x1="122" y1="90" x2="122" y2="68" stroke="#1d2433"/><polygon points="122,64 118,72 126,72" fill="#1d2433"/><polygon points="122,94 118,86 126,86" fill="#1d2433"/>
+<line x1="78" y1="90" x2="124" y2="90" stroke="#9aa3b2" stroke-dasharray="2 2"/>
+<text x="112" y="108" font-size="10" font-style="italic">h</text>
+</svg></div></div>
+<div class="tip"><b>Ловушка:</b> сразу приравнять энергию пули $\dfrac{mv_0^2}{2}$ к $(m + M)gh$ — получится 40 м вместо 0,2 м. При ударе почти вся энергия пули уходит в тепло, поэтому через удар «пропускаем» только импульс.</div></div>
+
+<!-- 25 -->
+<div class="zd"><div class="hd"><span class="k kC">25</span><span class="tp">УРОВЕНЬ C · ГОРКА + ТРЕНИЕ</span></div>
+<div class="q">Тело соскальзывает с гладкой горки высотой 2 м и дальше едет по горизонтальной поверхности с коэффициентом трения 0,25. Какой путь оно пройдёт до остановки?</div>
+<div class="cols"><div class="dano"><b>ДАНО</b>$h = 2$ м<br>$\mu = 0{,}25$<br>$s - ?$</div>
+<div class="sol"><ol>
+<li><b>Было:</b> тело наверху, $E_1 = mgh$. <b>Стало:</b> тело остановилось на горизонтали, $E_2 = 0$.</li>
+<li>На горке трения нет, на горизонтали работает трение $F_\text{тр} = \mu mg$ на пути $s$: $A_\text{тр} = -\mu mgs$.</li>
+<li>$E_2 = E_1 + A_\text{тр} \Rightarrow 0 = mgh - \mu mgs$.</li>
+<li>$mg$ сокращается: $s = \dfrac{h}{\mu} = \dfrac{2}{0{,}25} = 8$ м.</li></ol>
+<div class="ans">Ответ: 8 м</div></div>
+<div class="fig"><svg width="150" height="80" viewBox="0 0 150 80">
+<path d="M 5 10 Q 15 65 50 68 L 145 68" fill="none" stroke="#1d2433" stroke-width="1.8"/>
+<circle cx="9" cy="10" r="5" fill="#0f8ea6"/>
+<line x1="50" y1="74" x2="140" y2="74" stroke="#d33f6b" stroke-width="1.2"/><polygon points="144,74 136,70 136,78" fill="#d33f6b"/>
+<text x="80" y="62" font-size="9" fill="#d33f6b">трение, s</text>
+<text x="22" y="30" font-size="9" fill="#5b6474">гладко</text>
+</svg></div></div>
+<div class="tip"><b>Важно:</b> ни масса, ни скорость внизу горки не нужны — энергия «наверху» целиком съедается трением на горизонтали.</div></div>

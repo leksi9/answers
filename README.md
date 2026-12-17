@@ -33,6 +33,7 @@
 | Кинематика и силы — подробные решения задач 15–24 | 9 | [razbor-fizika-kinematika-sily-15-24.pdf](otvety/konspekty/razbor-fizika-kinematika-sily-15-24.pdf) |
 | Пробная контрольная «Движение и силы», 2 варианта | 9 | [kr-fizika-dvizhenie-sily.pdf](otvety/kontrolnye/kr-fizika-dvizhenie-sily.pdf) |
 | Работа и энергия (Пёрышкин §25–27) | 9 | [konspekt-fizika-rabota-energiya.pdf](otvety/konspekty/konspekt-fizika-rabota-energiya.pdf) |
+| Работа и энергия — подробные решения задач 15–25 | 9 | [razbor-fizika-rabota-energiya-15-25.pdf](otvety/konspekty/razbor-fizika-rabota-energiya-15-25.pdf) |
 
 ## Домашние задания
 
