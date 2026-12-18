@@ -25,6 +25,7 @@
 | Параллельность прямых | 7, 10 | [konspekt-parallelnost.pdf](otvety/konspekty/konspekt-parallelnost.pdf) |
 | Подобие | 8, 10–11 | [konspekt-podobie.pdf](otvety/konspekty/konspekt-podobie.pdf) |
 | Теоремы синусов и косинусов | 9, 10–11 | [konspekt-sinusy-kosinusy.pdf](otvety/konspekty/konspekt-sinusy-kosinusy.pdf) |
+| Тригонометрия в прямоугольном треугольнике | 8 | [konspekt-trigonometriya-8.pdf](otvety/konspekty/konspekt-trigonometriya-8.pdf) |
 
 ## Физика
 
@@ -77,6 +78,7 @@ poppler (`pdftoppm`, `pdfinfo`) и шрифты Inter и Latin Modern Roman.
 - `make_parallelnost.py` — конспект «Параллельность прямых» и ответы, `make_hw_parallelnost.py` — ДЗ и ответы (чертежи в `par_figs.py`), `check_parallelnost.py` — проверка углов
 - `make_podobie.py` — конспект «Подобие» и ответы, `make_hw_podobie.py` — ДЗ и ответы (чертежи в `sim_figs.py`), `check_podobie.py` — проверка ответов
 - `make_sin_cos.py` — конспект «Теоремы синусов и косинусов» и ответы, `make_hw_sin_cos.py` — ДЗ и ответы (чертежи в `sc_figs.py`), `check_sin_cos.py` — проверка ответов
+- `make_trig8.py` — конспект «Тригонометрия в прямоугольном треугольнике» (8 класс) и ответы (чертежи в `trig8_figs.py`), `check_trig8.py` — проверка ответов
 - `oge_variants/` — варианты ОГЭ по математике (LaTeX, нужен XeLaTeX и шрифт Liberation Serif): `python3 build.py [номера]` собирает варианты и ключи в `out/`; `check_variant1.py`, `check_variants2_5.py` — проверка всех ответов (нужен sympy)
 - `fizika/` — физика, 9 класс (HTML + KaTeX, `render.py`): «Работа и энергия», «Кинематика и силы» и пробная контрольная «Движение и силы» с ответами; `check_fizika_*.py` — проверка ответов
 - `build_site.py` — сборка сайта в папку `site/` для репозитория `studying`
