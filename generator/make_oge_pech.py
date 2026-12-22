@@ -50,36 +50,53 @@ def calc_tab(rows, head=('', 'Стоимость', 'Установка', 'Дос
 
 
 # ============================================================ рисунки
-def room(a=3.4, b=2.5, c=2.0, dw=70, dh=1.8, labels=True):
-    """Парная в косоугольной проекции; дверь на передней стене."""
-    k = 52                                   # px на метр
-    dx, dy = b * k * .55, b * k * .38
-    x0, y0 = 40, 30 + dy + c * k             # левый нижний угол передней стены
+def room(a=3.4, b=2.5, c=2.0, dw=70, dh=1.8, labels=True, k=56):
+    """Парная (прямоугольный параллелепипед) в косоугольной проекции.
+    Размеры — выносными линиями со стрелками снаружи коробки: a (длина), b (ширина), c (высота)."""
+    dx, dy = b * k * .5, b * k * .34
     W, H = a * k, c * k
-    o = []
-    P_ = lambda x, y: f'{x:.1f},{y:.1f}'
+    x0, y0 = 100, 22 + dy + H                 # левый нижний угол передней стены
+    E = '#7a5a3a'
+    pt = lambda q: ' '.join(f'{x:.1f},{y:.1f}' for x, y in q)
+    o = ['<defs><marker id="ra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+         '<path d="M0 0 L8 4 L0 8 z" fill="context-stroke"/></marker></defs>']
+    # невидимые рёбра — тонким пунктиром, под гранями
+    hid = 'stroke="#b9a58e" stroke-width=".9" stroke-dasharray="4 3"'
+    o.append(f'<line x1="{x0}" y1="{y0}" x2="{x0+dx}" y2="{y0-dy}" {hid}/>'
+             f'<line x1="{x0+dx}" y1="{y0-dy}" x2="{x0+W+dx}" y2="{y0-dy}" {hid}/>'
+             f'<line x1="{x0+dx}" y1="{y0-dy}" x2="{x0+dx}" y2="{y0-H-dy}" {hid}/>')
     front = [(x0, y0), (x0 + W, y0), (x0 + W, y0 - H), (x0, y0 - H)]
     top = [(x0, y0 - H), (x0 + W, y0 - H), (x0 + W + dx, y0 - H - dy), (x0 + dx, y0 - H - dy)]
     side = [(x0 + W, y0), (x0 + W + dx, y0 - dy), (x0 + W + dx, y0 - H - dy), (x0 + W, y0 - H)]
-    for poly, fill in ((top, '#efe6da'), (side, '#e3d3bf'), (front, '#f5ece0')):
-        o.append(f'<polygon points="{" ".join(P_(*p) for p in poly)}" fill="{fill}" stroke="#8a6a48" stroke-width="1.4"/>')
-    # пол (невидимые рёбра)
-    o.append(f'<line x1="{x0}" y1="{y0}" x2="{x0+dx}" y2="{y0-dy}" stroke="#8a6a48" stroke-width=".9" stroke-dasharray="4 3"/>'
-             f'<line x1="{x0+dx}" y1="{y0-dy}" x2="{x0+W+dx}" y2="{y0-dy}" stroke="#8a6a48" stroke-width=".9" stroke-dasharray="4 3"/>'
-             f'<line x1="{x0+dx}" y1="{y0-dy}" x2="{x0+dx}" y2="{y0-H-dy}" stroke="#8a6a48" stroke-width=".9" stroke-dasharray="4 3"/>')
+    o.append(f'<polygon points="{pt(top)}" fill="#f3ece2" fill-opacity=".55" stroke="{E}" stroke-width="1.5" stroke-linejoin="round"/>')
+    o.append(f'<polygon points="{pt(side)}" fill="#e8dccb" fill-opacity=".55" stroke="{E}" stroke-width="1.5" stroke-linejoin="round"/>')
+    o.append(f'<polygon points="{pt(front)}" fill="#faf5ee" fill-opacity=".55" stroke="{E}" stroke-width="1.5" stroke-linejoin="round"/>')
     # дверь
     ddw, ddh = dw / 100 * k, dh * k
-    xd = x0 + W * .18
-    o.append(f'<rect x="{xd}" y="{y0-ddh}" width="{ddw}" height="{ddh}" fill="#b98a5c" stroke="#6e4d2e" stroke-width="1.2"/>'
-             f'<circle cx="{xd+ddw-6}" cy="{y0-ddh/2}" r="2" fill="#3b2a18"/>')
+    xd = x0 + W * .14
+    o.append(f'<rect x="{xd:.1f}" y="{y0-ddh:.1f}" width="{ddw:.1f}" height="{ddh:.1f}" fill="#c9a27a" stroke="{E}" stroke-width="1.2"/>'
+             f'<rect x="{xd+4:.1f}" y="{y0-ddh+4:.1f}" width="{ddw-8:.1f}" height="{ddh-4:.1f}" fill="none" stroke="#a9825a" stroke-width=".8"/>'
+             f'<circle cx="{xd+ddw-7:.1f}" cy="{y0-ddh/2:.1f}" r="2.2" fill="#4a3420"/>')
     if labels:
-        st = 'font-size:12px;font-weight:800'
-        o.append(f'<text x="{x0+W/2}" y="{y0+18}" style="{st};text-anchor:middle" fill="{ORANGE}">длина {f(a)} м</text>')
-        o.append(f'<text x="{x0+W+dx/2+8}" y="{y0-dy/2+14}" style="{st}" fill="{BLUE}">ширина {f(b)} м</text>')
-        o.append(f'<text x="{x0-8}" y="{y0-H/2+4}" style="{st};text-anchor:end" fill="{GREEN}">{f(c)} м</text>'
-                 f'<text x="{x0-8}" y="{y0-H/2-11}" style="font-size:10px;font-weight:700;text-anchor:end" fill="{GREEN}">высота</text>')
-        o.append(f'<text x="{xd+ddw+6}" y="{y0-ddh+14}" style="font-size:10.5px;font-weight:700" fill="#6e4d2e">дверь</text>')
-    return svg(x0 + W + dx + 110, y0 + 26, ''.join(o))
+        ext = lambda x1, y1, x2, y2: f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#a7acbf" stroke-width=".8"/>'
+        dim = lambda x1, y1, x2, y2, col: (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="1.5" '
+                                           f'marker-start="url(#ra)" marker-end="url(#ra)"/>')
+        lab = lambda x, y, t, col, anc='middle': (f'<text x="{x:.1f}" y="{y:.1f}" style="font-size:13px;font-weight:800;text-anchor:{anc}" '
+                                                   f'fill="{col}">{t}</text>')
+        # длина — под передней стеной
+        g = 16
+        o.append(ext(x0, y0 + 3, x0, y0 + g + 5) + ext(x0 + W, y0 + 3, x0 + W, y0 + g + 5))
+        o.append(dim(x0, y0 + g, x0 + W, y0 + g, ORANGE) + lab(x0 + W / 2, y0 + g + 17, f'a = {f(a)} м', ORANGE))
+        # ширина — вдоль нижнего правого ребра, со сдвигом вправо-вниз
+        ox, oy = 14, 8
+        o.append(ext(x0 + W + 3, y0 + 2, x0 + W + ox + 4, y0 + oy + 2)
+                 + ext(x0 + W + dx + 3, y0 - dy + 2, x0 + W + dx + ox + 4, y0 - dy + oy + 2))
+        o.append(dim(x0 + W + ox, y0 + oy, x0 + W + dx + ox, y0 - dy + oy, BLUE)
+                 + lab(x0 + W + dx / 2 + ox + 12, y0 - dy / 2 + oy + 14, f'b = {f(b)} м', BLUE, 'start'))
+        # высота — слева от передней стены
+        o.append(ext(x0 - 3, y0, x0 - g - 5, y0) + ext(x0 - 3, y0 - H, x0 - g - 5, y0 - H))
+        o.append(dim(x0 - g, y0, x0 - g, y0 - H, GREEN) + lab(x0 - g - 7, y0 - H / 2 + 5, f'c = {f(c)} м', GREEN, 'end'))
+    return svg(x0 + W + dx + 120, y0 + 44, ''.join(o))
 
 
 def panel(h, w, mode='center', top=None, sol=False, sc=None):
@@ -106,13 +123,12 @@ def panel(h, w, mode='center', top=None, sol=False, sc=None):
     o.append(f'<rect x="{wx}" y="{wy}" width="{w*.4*sc}" height="{.16*h*sc}" fill="#fff" stroke="#9aa0b8" stroke-width="1"/>')
     # дверца топки
     dx_, dy_ = p(w * .27, h * .56)
-    o.append(f'<rect x="{dx_}" y="{dy_}" width="{w*.46*sc}" height="{h*.56*sc}" fill="#f4f5f9" stroke="{INK}" stroke-width="1.1"/>')
     # дуга кожуха
     ax, ay = p(0, h)
     bx, by = p(w, h)
     o.append(f'<path d="M{ax:.1f} {ay:.1f} A{R*sc:.1f} {R*sc:.1f} 0 0 1 {bx:.1f} {by:.1f}" fill="none" stroke="{RED}" stroke-width="2.6"/>')
     lab = lambda x, y, t, c=INK, anc='middle', fs=12: (f'<text x="{x:.1f}" y="{y:.1f}" style="font-size:{fs}px;font-weight:800;'
-                                                         f'text-anchor:{anc}" fill="{c}">{t}</text>')
+                                                         f'text-anchor:{anc};paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round" fill="{c}">{t}</text>')
     dim = lambda x1, y1, x2, y2, c: (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{c}" '
                                      f'stroke-width="1.3" marker-start="url(#pa)" marker-end="url(#pa)"/>')
     ext = lambda x1, y1, x2, y2: f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#9aa0b8" stroke-width=".7"/>'
@@ -232,7 +248,7 @@ A(TYPE('Объём и площадь пола',
        [f'Найдите площадь пола той же парной ({f(a_)} × {f(b_)} × {f(c_)} м).',
         'Парная: длина 3,2 м, ширина 2,5 м, высота 2,1 м. Найдите её объём.',
         'Парная: длина 3,6 м, ширина 2 м, высота 2,2 м. Найдите площадь потолка.'],
-       fig=room(labels=True)))
+       fig=room(k=40)))
 
 A(TYPE('Площадь стен без двери',
        'Найдите суммарную площадь стен парного отделения строящейся бани (без площади двери). Ответ дайте в квадратных метрах.',
