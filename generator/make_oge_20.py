@@ -6,9 +6,27 @@ python3 make_oge_20.py [out.pdf]
 """
 import sys
 import make_oge_listy as L
-from konspekt_lib import T, CSS, nl, ORANGE, BLUE, GREEN, PURPLE, INK
+from konspekt_lib import CSS, nl, ORANGE, BLUE, GREEN, PURPLE, INK
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'oge-20-uravneniya.pdf'
+
+import re as _re
+from konspekt_lib import M as _M
+_REL = _re.compile(r'(=|≤|≥|≠|⇔|&lt;|&gt;)')
+
+
+def _spaced(html_):
+    """узкие пробелы вокруг знаков отношения — только в текстовых узлах формулы"""
+    parts = _re.split(r'(<[^>]+>)', html_)
+    return ''.join(q if q.startswith('<') else _REL.sub('\u202f\\1\u202f', q) for q in parts)
+
+
+def T(s):
+    parts = s.split('$')
+    return ''.join(_spaced(_M(q)) if k % 2 else q for k, q in enumerate(parts))
+
+
+L.T = T                                  # TYPE из make_oge_listy тоже пишет формулы так
 L.TYPE_NO[0] = 0
 TYPE = L.TYPE
 
@@ -20,6 +38,10 @@ def sy(*rows, sq=False):
 
 
 EXTRA2 = '''
+.v{font-family:Inter,sans-serif;font-style:italic;font-size:1em;line-height:inherit;padding:0 .04em 0 .01em;font-weight:inherit}
+.fn{font-family:Inter,sans-serif;font-size:1em}
+svg .ax{font-family:Inter,sans-serif}
+.m{font-variant-numeric:lining-nums}
 .sys{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 4px;padding-left:10px;position:relative}
 .sys:before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:7px;border:1.6px solid #1d2540;border-right:none;border-radius:8px 0 0 8px}
 .sys.sq:before{border-radius:0}
