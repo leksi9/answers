@@ -80,3 +80,18 @@ def sets(a, b, common, la='корни 1-го', lb='корни 2-го', W=250):
     o = row(26, a, la, BLUE) + row(66, b, lb, GREEN)
     o += f'<text x="{W/2}" y="104" style="font-size:11px;font-weight:700;text-anchor:middle" fill="#d9622b">общий корень — ответ</text>'
     return f'<svg viewBox="0 0 {W} 112" width="{W}" height="112" xmlns="http://www.w3.org/2000/svg">{o}</svg>'
+
+
+def tree(top, left, right, W=270):
+    """ветвление: произведение (или замена) → два случая. left/right: (случай, [итоги])"""
+    st = 'font-size:12.5px;font-weight:700;text-anchor:middle'
+    o = [f'<rect x="35" y="6" width="{W-70}" height="30" rx="8" fill="#f6f5f0" stroke="#d9dbe5"/>'
+         f'<text x="{W/2}" y="25.5" style="{st}" fill="{INK}">{top}</text>']
+    for cx, (case, res), col in ((W * .25, left, BLUE), (W * .75, right, GREEN)):
+        o.append(f'<path d="M{W/2} 36 L{cx} 60" stroke="{col}" stroke-width="1.6" fill="none"/>'
+                 f'<rect x="{cx-62}" y="60" width="124" height="28" rx="8" fill="#fff" stroke="{col}" stroke-width="1.6"/>'
+                 f'<text x="{cx}" y="78.5" style="{st}" fill="{col}">{case}</text>')
+        for i, r in enumerate(res):
+            o.append(f'<text x="{cx}" y="{110+i*20}" style="{st}" fill="{INK}">{r}</text>')
+    H = 100 + 20 * max(len(left[1]), len(right[1]))
+    return f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">{"".join(o)}</svg>'
